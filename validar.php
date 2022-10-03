@@ -12,8 +12,7 @@
         
         
         // include( 'SistemaNancy/Db.php' );
-        
-        $conexion = mysqli_connect ( "10.7.120.72", "rim", "rim_7222", "m_rim" );
+        include('./conexiones/conexionRim.php');
         if($conexion->connect_error){
             die("Error al conectar a la base de datos" .$conexion->connect_error );
         }

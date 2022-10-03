@@ -12,7 +12,7 @@
             $orden_compra = $_POST['orden_compra'];
 
             // CONEXION A BASE DE DATOS 
-            $connect_sv = include('includes/sv_local_connect.php');
+            $connect_sv = include './conexiones/sv_local_connect.php';
             $dsn = 'mysql:host=' . $connect_sv['db']['host'] . ';dbname=' . $connect_sv['db']['name'];
             $conexion = new PDO($dsn, $connect_sv['db']['user'], $connect_sv['db']['pass'], $connect_sv['db']['options']);
             $conexion ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

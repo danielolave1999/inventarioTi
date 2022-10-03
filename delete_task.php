@@ -6,15 +6,15 @@ session_start();
         // LLAMADA A LA FUNCION ALERTA 
         alerta();
         // FUNCION ALERTA 
-        const alerta()=>{
+        const alerta=()=>{
             mensaje = confirm("¿Desea eliminar por completo este campo?");
         }
     </script>
     <?php    
 if(isset($_GET['id'])){
     $id = $_GET['id'];
-    
-    $conexion = mysqli_connect ( "localhost", "root", "", 'inventario2_db');
+    include('/conexiones/conexionMysqli.php');
+    $conexion;
     
     ?>
 
@@ -27,7 +27,7 @@ if(isset($_GET['id'])){
             die( 'Consulta fallida');
         }
         $_SESSION['message'] = 'Elemento eliminado con exito';
-        header('location:home.php');
+        header('location: /home.php');
     }
 
 ?>

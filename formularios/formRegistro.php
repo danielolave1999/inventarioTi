@@ -1,0 +1,29 @@
+<form class="d-grid gap-2" action="save_task.php"  method="POST" enctype="multipart/form-data">
+    <!-- REGISTRO DE SERIE  -->
+    <div class="form-group mb-4">
+        <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>
+        <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus>
+    </div>
+    <!-- REGISTRO DE RECINTO  -->
+    <div class="form-group mb-4">
+        <label for="ubicacion" list="ubicaciones" class="form-label"><strong>Recinto</strong></label><br>
+        <?php include('./options/recintosOptionForHome.php');?>  
+    </div>
+    <!-- REGISTRO DE EQUIPO  -->
+    <div class="form-group mb-4">
+        <label for="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
+        <input id="tipo_equipo" list="ubicaciones" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" >
+    </div>
+    <!-- REGISTRO DE OC  -->
+    <div class="form-group mb-4">
+        <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
+        <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
+        <?php
+            include('./options/ocOptionForHome.php'); 
+        ?>
+    </div>
+    
+    <!-- BOTON DE REGISTRO  -->
+    <input type="submit" class="btn btn-primary" name="save_task" value="Guardar registros">
+    
+</form>
