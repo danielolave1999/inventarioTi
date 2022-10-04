@@ -1,7 +1,7 @@
 <form method="post"  class="d-grid gap-2 form-group  ">
 
-    <h4 class="mb-3"><strong>Filtre un registro</strong></h4>
-
+    <h4 class="d-flex justify-content-start mt-2"><strong>Filtre un registro</strong></h4>
+    <hr class="border  border-1 opacity-50">
     <!-- FITLTRADO DE SERIE  -->
     <div class="mb-4">
         <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>

@@ -1,5 +1,8 @@
+
 <form class="d-grid gap-2" action="save_task.php"  method="POST" enctype="multipart/form-data">
     <!-- REGISTRO DE SERIE  -->
+    <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un nuevo registro</strong></h4>
+    <hr class="border  border-1 opacity-50">
     <div class="form-group mb-4">
         <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>
         <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus>
@@ -22,8 +25,11 @@
             include('./options/ocOptionForHome.php'); 
         ?>
     </div>
-    
     <!-- BOTON DE REGISTRO  -->
-    <input type="submit" class="btn btn-primary" name="save_task" value="Guardar registros">
-    
+    <span style="display: flex; justify-content: center">
+        <button type="submit" class="btn btn-primary d-flex align-items-center" name="save_task" value="Guardar registros">
+            Guardar <span class="material-symbols-outlined"> save</span>
+        </button>
+    </span>
+ 
 </form>

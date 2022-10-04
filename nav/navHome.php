@@ -36,10 +36,11 @@
   <div class="container text-center">
     <div class="row">
       <div class="col">
-        <div class="container d-flex p-2">            
+        <div class=" d-flex p-2">            
           <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
         </div>
       </div>
+
       <div class="col ">
         <a class="nav-link mt-4 me-2 " href="includes/cerrarSesion.php">cerrar sesión</a>
       </div>

@@ -16,8 +16,10 @@
     <!-- CONTENEDOR  -->
     <div class="container p-4">
         <!-- FORMULARIO PARA EDITAR  -->
-        <form class="form-group mb-4" method="post">
+        <form class="d-grid gap-2" method="post">
             <!-- CAMPO DEL ID  -->
+            <h4 class="d-flex justify-content-start mt-2"><strong>Editar un registro</strong></h4>
+
             <div class="form-group mb-4"> 
                 <label for="id_equipo" class="control-label"><strong>#</strong></label>
                 <input type="text" class="form-control" id="id_equipo" name="id_equipo" value="<?php echo $_GET['id'] ?>" disabled="true" >

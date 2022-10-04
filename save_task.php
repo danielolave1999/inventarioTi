@@ -18,7 +18,7 @@
             $conexion ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             
                 // INSERT A TABLA EQUIPO 
-                $sql = "INSERT INTO equipo (serie_equipo, tipo_equipo, id_orden_compra, id_recinto) 
+                $sql = "INSERT INTO equipo (serie_equipo, tipo_equipo, oc, id_recinto) 
                         VALUES ('$serie_equipo', '$tipo_equipo', '$orden_compra', '$ubicacion')";
                 
                 if ($_POST['serie_equipo']!='') {
@@ -27,7 +27,18 @@
 
                     }
                 else {
-                    echo'Verifique los campos a ingresar';
+                    echo '
+                    <div class=" container alert alert-danger d-flex alert-dismissible fade show align-items-center" role="alert">
+                        <strong>Error de autentificación.</strong> Verifique los campos y vuelva a intentarlo.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>';
+                }
+                if (!$sql) {
+                    echo '
+                    <div class=" container alert alert-danger d-flex alert-dismissible fade show align-items-center" role="alert">
+                        <strong>Error de autentificación.</strong> Verifique los campos y vuelva a intentarlo.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>';
                 }
                 
                 } catch (PDOException $e) {

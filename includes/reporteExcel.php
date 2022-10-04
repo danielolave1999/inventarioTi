@@ -2,7 +2,7 @@
         
     include('../vendor/autoload.php');
     include('./consultaConFiltro.php');
-    include('../conexiones/conexionMysqli.php');
+    include('../conexiones/conexionRim.php');
      
    
     $conexion;
@@ -40,7 +40,7 @@
     }
     $nombre = "registros.inventario_".date('Ymd') . ".xlsx";
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    header("Content-Disposition: attachment;filename='$nombre'");
+    header("Content-Disposition: attachment;filename=$nombre");
     header('Cache-Control: max-age=0');
 
     $writer = IOFactory::createWriter($excel, 'Xlsx');

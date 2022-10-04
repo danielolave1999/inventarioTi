@@ -25,25 +25,27 @@
     <!-- CONTENEDOR  NUEVO REGISTRO-->
     <div class="container mt-5">
         <div class="row">
-            <div class="col-md-8">      
+            <div class="col-md-4">      
                 <div class="card card-body ">
                     <!-- FORMULARIO DE REGISTRO  -->
-                    <h4 class="mb-3"><strong>Ingrese un nuevo registro</strong></h4>
                     <?php include('./formularios/formRegistro.php') ?>
                 </div>
-            </div>
-            <!-- COLUMNA FILTRAR  -->
-            <div class="col-md-4 ">
-                <div class="card card-body ">
-                    <?php include('./formularios/formFiltrar.php') ?>
                 </div>
-            </div>
-            <!-- FORMULARIO EXPORTAR EXCEL  -->
-            <div class="card card-body mt-5 ">
-                <?php include('./formularios/formExport.php') ?>
-            </div>
+                    <!-- COLUMNA FILTRAR  -->
+                <div class="col-md-4 ">
+                    <div class="card card-body ">
+                        <?php include('./formularios/formFiltrar.php') ?>
+                    </div>
+                </div>
+                <!-- FORMULARIO EXPORTAR EXCEL  -->
+                <div class="col-md-4 ">
+                    <div class="card card-body">
+                        <?php include('./formularios/formExport.php') ?>
+                    </div>
+                </div>
             <!-- COLUMNA TABLA  -->
-        <div class=" col-md-12 mt-5 ">
+            <!-- <hr class="border border-primary border-3 opacity-75 mt-5 "> -->
+        <div class=" col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >
                 <thead >
                     <tr >
