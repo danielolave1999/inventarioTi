@@ -18,7 +18,7 @@
     <!-- CONTENEDOR  -->
     <div class="container p-4">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <div class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <form class="d-grid gap-2" method="post">
@@ -66,6 +66,27 @@
                     </form>
                 </div>
             </div>
+            <div class="col-md-8">
+            <h4 class="d-flex justify-content-start mt-2"><strong>  </strong></h4>
+            <input type="button" value="refrescar" onclick="javascript:window.location.reload();"/>
+
+            <table  class="table table-striped table-hover" >
+                <thead >
+                    <tr >
+                        <th>#</th>     
+                        <th>Serie</th>
+                        <th>Recinto</th>
+                        <th>Tipo equipo</th>
+                        <th>Orden de compra</th>
+                        <th>Fecha ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                    <?php include('../inventarioTi/includes/filtrar.php'); ?>
+                </tbody>
+            </table>
+            </div>
         </div>
     </div>
 </body>
@@ -74,3 +95,11 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
 
 </html>
+<script type="text/javascript">
+    function reFresh(){
+    location.reload(true)
+    }
+    /* Establece el tiempo 1 minuto = 60000 milliseconds. */
+    window.setInterval("reFresh()",300000);
+    // -->
+</script>

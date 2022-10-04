@@ -50,7 +50,7 @@
   <div class="container single-line text-center">
     <div class="row">
       <div class="col">
-        <img src="../inventarioTi/img/logo_hpm.jpg" alt="Logo image"  width="80" height="70">
+        <img src="../inventarioTi/img/logo_hpm.jpg"  alt="Logo image"  width="90" height="70">
       </div>
       <div class="col">
         <div class=" d-flex p-2">            
