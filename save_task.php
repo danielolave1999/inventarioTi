@@ -33,13 +33,6 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>';
                 }
-                if (!$sql) {
-                    echo '
-                    <div class=" container alert alert-danger d-flex alert-dismissible fade show align-items-center" role="alert">
-                        <strong>Error de autentificación.</strong> Verifique los campos y vuelva a intentarlo.
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>';
-                }
                 
                 } catch (PDOException $e) {
                     echo $sql . "<br>" . $e->getMessage();

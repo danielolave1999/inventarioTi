@@ -5,7 +5,6 @@
         a.navbar-brand {
             color: white;
             font-size: 2.3em;
-            text-shadow: 1px 1px 4px black;
             font-weight:bold;
         }
         input.btn{
@@ -24,26 +23,46 @@
        
         a.nav-link.me-2{
             color:white;
-            font-weight:bold;
             font-size: 1.2em;
-            text-shadow: 1px 1px 1px black;
+        }
+        a.nav-link.me-2:hover{  
+            font-size: 1.2em;
+            text-shadow: 1px 1px 9px white;
         }
         a:hover{
             color:#0275d8 ;
         }
+        #navbar img {
+            margin-right:20px ;
+  
+        }
+        .single-line {
+          width: 100%;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
     </style>
+<!-- FONTS ICON GOOGLE  -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,800,0,0" />
+
 <nav class='navbar  '>
-  <div class="container text-center">
+  <div class="container single-line text-center">
     <div class="row">
+      <div class="col">
+        <img src="../inventarioTi/img/logo_hpm.jpg" alt="Logo image"  width="80" height="70">
+      </div>
       <div class="col">
         <div class=" d-flex p-2">            
           <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
         </div>
       </div>
-
       <div class="col ">
-        <a class="nav-link mt-4 me-2 " href="includes/cerrarSesion.php">cerrar sesión</a>
+        <a class="nav-link mt-4 me-2 d-flex align-items-center " href="includes/cerrarSesion.php">cerrar sesión<span class="material-symbols-outlined">mode_off_on</span>
+        </a>
       </div>
     </div>
+  </div>
 </nav>
+
 

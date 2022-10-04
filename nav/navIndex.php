@@ -5,7 +5,6 @@
         a.navbar-brand {
             color: white;
             font-size: 2.3em;
-            text-shadow: 1px 1px 4px black;
             font-weight:bold;
         }
         input.btn{
@@ -27,9 +26,28 @@
         a:hover{
             color:#38A687;
         }
+      
+  
+        #navbar img {
+            margin-right:20px ;
+  
+        }
     </style>
-<nav class='navbar '>
-  <div class="container d-flex p-2">            
-      <a href="index.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
+
+<nav class='navbar  '>
+  <div class="container single-line text-center">
+    <div class="row">
+      <div class="col">
+        <img src="../inventarioTi/img/logo_hpm.jpg" alt="Logo image"  width="80" height="70">
+      </div>
+      <div class="col">
+        <div class=" d-flex p-2">            
+          <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
+        </div>
+      </div>
+      <div class="col ">
+        </a>
+      </div>
+    </div>
   </div>
 </nav>

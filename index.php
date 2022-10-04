@@ -21,7 +21,7 @@
                 <!-- FORMULARIO DEL LOGIN  -->
                 <form class="form-group"  action="validar.php" method="post">
                         <div class="row">
-                                <h2 class="fw-bold text-center py-5">¡Bienvenido!</h2>
+                                <h2 class="fw-bold text-center py-5">Iniciar sesión</h2>
                                 <!-- INGRESO USUARIO  -->
                                 <div class="mb-4">
                                     <label class="form-label" for="usuario">Usuario:</label><br><br>

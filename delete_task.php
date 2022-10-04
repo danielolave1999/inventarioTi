@@ -13,7 +13,7 @@ session_start();
     <?php    
 if(isset($_GET['id'])){
     $id = $_GET['id'];
-    include('/conexiones/conexionMysqli.php');
+    include('./conexiones/conexionRim.php');
     $conexion;
     
     ?>
@@ -27,7 +27,7 @@ if(isset($_GET['id'])){
             die( 'Consulta fallida');
         }
         $_SESSION['message'] = 'Elemento eliminado con exito';
-        header('location: /home.php');
+        header('location: ../inventarioTi/home.php');
     }
 
 ?>
