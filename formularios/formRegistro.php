@@ -5,7 +5,7 @@
     <hr class="border  border-1 opacity-50">
     <div class="form-group mb-4">
         <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>
-        <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus>
+        <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus required>
     </div>
     <!-- REGISTRO DE RECINTO  -->
     <div class="form-group mb-4">
@@ -15,7 +15,7 @@
     <!-- REGISTRO DE EQUIPO  -->
     <div class="form-group mb-4">
         <label for="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
-        <input id="tipo_equipo" list="ubicaciones" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" >
+        <input id="tipo_equipo" list="ubicaciones" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" required>
     </div>
     <!-- REGISTRO DE OC  -->
     <div class="form-group mb-4">
