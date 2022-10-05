@@ -1,6 +1,6 @@
 <?php 
     session_start();
-    include('./conexiones/conexionMysqli.php');
+    include('./conexiones/conexionRim.php');
     $conexion;
     $usuario = $_SESSION['usuario'];
     if(!isset($usuario)){
@@ -8,11 +8,11 @@
     }
 ?>
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de inventario</title>
+    <title> Sistema de inventario</title>
     <!-- <--Bootstrap--> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
     <!-- <--Fonts Icon-->
@@ -23,6 +23,7 @@
     <?php include('./nav/navHome.php'); 
     ?>
     <!-- CONTENEDOR  NUEVO REGISTRO-->
+
     <div class="container mt-5">
         <div class="row">
             <div class="col-md-4">      
@@ -48,6 +49,10 @@
         <div class=" col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >
                 <thead >
+                    <?php 
+                        include('../inventarioTi/includes/consultaCount.php');
+
+                    ?>
                     <tr >
                         <th>#</th>     
                         <th>Serie</th>

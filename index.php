@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="./esponja-animacion/src/style.css">
     <title>Inicio de Sesión</title>
     
 </head>
@@ -23,6 +24,9 @@
                         <div class="row">
                                 <h2 class="fw-bold text-center py-5">Iniciar sesión</h2>
                                 <!-- INGRESO USUARIO  -->
+                                <?php
+                                //  include('./esponja-animacion/src/index.html');
+                                 ?>
                                 <div class="mb-4">
                                     <label class="form-label" for="usuario">Usuario:</label><br><br>
                                     <input class="form-control  " id="usuario" type="text" name="usuario" placeholder="Ingrese su nombre de usuario">

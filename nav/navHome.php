@@ -42,22 +42,26 @@
           white-space: nowrap;
           overflow: hidden;
         }
+        #div_noFlex{
+          display:block ;
+        }
+    
     </style>
 <!-- FONTS ICON GOOGLE  -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,800,0,0" />
 
-<nav class='navbar  '>
-  <div class="container single-line text-center">
-    <div class="row">
-      <div class="col">
+<nav class='navbar navbar-expand-lg text-center'>
+  <div id='div_noFlex' class=" container single-line">
+    <div class="row grid">
+      <div class="col-sm text-start">
         <img src="../inventarioTi/img/logo_hpm.jpg"  alt="Logo image"  width="90" height="70">
       </div>
-      <div class="col">
+      <div class="col-sm text-center">
         <div class=" d-flex p-2">            
           <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
         </div>
       </div>
-      <div class="col ">
+      <div class="col-sm text-end">
         <a class="nav-link mt-4 me-2 d-flex align-items-center " href="includes/cerrarSesion.php">cerrar sesión<span class="material-symbols-outlined">mode_off_on</span>
         </a>
       </div>

@@ -1,8 +1,6 @@
 <?php 
 include('consultaVacia.php');
 include('./conexiones/conexionRim.php');
-$consulta;
-$conexion;
 $result = mysqli_query( $conexion, $consulta );
 while($row = mysqli_fetch_array($result)) { ?>
       <tr>
