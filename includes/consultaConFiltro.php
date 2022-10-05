@@ -1,4 +1,6 @@
 <?php 
+if(isset($_POST['filtrar_busqueda'])){
+    
     $serie_equipo = $_POST['serie_equipo'];
     $id_recinto = $_POST['n_recinto'];
     $tipo_equipo = $_POST['tipo_equipo'];
@@ -28,5 +30,5 @@
                  ((filter.oc <> '') and (equipo.oc = filter.oc)) or 
                  ((filter.oc = '') and (equipo.oc <> ''))
                 );";
-         
+            }
 ?>
