@@ -23,25 +23,33 @@
     ?>
     <!-- CONTENEDOR  NUEVO REGISTRO-->
 
+  
+        
+  </div>
+    
     <div class="container mt-5">
         <div class="row">
-            <div class="col-md-4">      
+            <div class="col-md-12">      
                 <div class="card card-body ">
                     <!-- FORMULARIO DE REGISTRO  -->
                     <?php include('./formularios/formRegistro.php') ?>
                 </div>
                 </div>
                     <!-- COLUMNA FILTRAR  -->
-                <div class="col-md-4 ">
+                <!-- <div class="col-md-4 ">
                     <div class="card card-body ">
-                        <?php include('./formularios/formFiltrar.php') ?>
+                        <?php
+                        //  include('./formularios/formFiltrar.php')
+                         ?>
                     </div>
                 </div>
-                <!-- FORMULARIO EXPORTAR EXCEL  -->
+                 FORMULARIO EXPORTAR EXCEL  
                 <div class="col-md-4 ">
                     <div class="card card-body">
-                        <?php include('./formularios/formExport.php') ?>
-                    </div>
+                        <?php
+                        //  include('./formularios/formExport.php') 
+                         ?>
+                    </div> -->
                 </div>
             <!-- COLUMNA TABLA  -->
             <!-- <hr class="border border-primary border-3 opacity-75 mt-5 "> -->
@@ -50,7 +58,6 @@
                 <thead >
                     <?php 
                         include('../inventarioTi/includes/consultaCount.php');
-
                     ?>
                     <tr >
                         <th>#</th>     
@@ -63,7 +70,7 @@
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
-                    <?php include('./includes/filtrar.php');?>       
+                    <?php include('./includes/filtrar_task.php');?>       
                 </tbody>
             </table>
         </div>

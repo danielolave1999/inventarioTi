@@ -9,7 +9,7 @@
             $serie_equipo = $_POST['serie_equipo'];
             $ubicacion = $_POST['n_recinto'];
             $tipo_equipo = $_POST['tipo_equipo'];
-            $orden_compra = $_POST['orden_compra'];
+            // $orden_compra = $_POST['orden_compra'];
 
             // CONEXION A BASE DE DATOS 
             $connect_sv = include './conexiones/sv_local_connect.php';
@@ -18,8 +18,8 @@
             $conexion ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             
                 // INSERT A TABLA EQUIPO 
-                $sql = "INSERT INTO equipo (serie_equipo, tipo_equipo, oc, id_recinto) 
-                        VALUES ('$serie_equipo', '$tipo_equipo', '$orden_compra', '$ubicacion')";
+                $sql = "INSERT INTO equipo (serie_equipo, tipo_equipo,  id_recinto) 
+                        VALUES ('$serie_equipo', '$tipo_equipo',  '$ubicacion')";
                 
                 if ($_POST['serie_equipo']!='') {
                     $conexion->exec($sql);

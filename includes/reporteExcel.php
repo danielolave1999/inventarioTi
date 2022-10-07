@@ -3,12 +3,7 @@
     include('../vendor/autoload.php');
     include('./consultaConFiltro.php');
     include('../conexiones/conexionRim.php');
-     
-   
-    $conexion;
     use PhpOffice\PhpSpreadsheet\{Spreadsheet, IOFactory};
-
-    $consulta;
     $resultado = $conexion->query($consulta);
     $excel = new Spreadsheet();
     $hojaActiva = $excel->getActiveSheet();
@@ -26,8 +21,6 @@
     $hojaActiva->setCellValue('E1','id_recinto');
     $hojaActiva->getColumnDimension('F')->setWidth(10);
     $hojaActiva->setCellValue('F1','fecha_ingreso');
-    
-
     $fila = 2;
     while($filas = $resultado->fetch_assoc()){
         $hojaActiva->setCellValue('A'.$fila, $filas['id_equipo']);
@@ -38,12 +31,14 @@
         $hojaActiva->setCellValue('F'.$fila, $filas['fecha_ingreso']);
         $fila++;
     }
-    $nombre = "registros.inventario_".date('Ymd') . ".xlsx";
+    $nombre = "registros.inventario_".date('Ymd') . ".xls";
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header("Content-Disposition: attachment;filename=$nombre");
     header('Cache-Control: max-age=0');
 
-    $writer = IOFactory::createWriter($excel, 'Xlsx');
+    $writer = IOFactory::createWriter($excel, 'Xls');
     $writer->save('php://output');
     exit;
+
+    
 ?>

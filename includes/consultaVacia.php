@@ -1,6 +1,6 @@
 <?php 
 
-$consulta = "with filter AS( SELECT  '' serie_equipo, '' id_recinto, '' tipo_equipo, '' oc )  
+$consulta = "with filter AS( SELECT  '' serie_equipo, '' id_recinto, '' tipo_equipo)  
 
 select equipo.* from equipo, filter
 
@@ -18,11 +18,6 @@ and
 (
     ((filter.tipo_equipo <> '') and (equipo.tipo_equipo = filter.tipo_equipo)) or 
     ((filter.tipo_equipo = '') and (equipo.tipo_equipo <> ''))
-)
-and 
-(
-    ((filter.oc <> '') and (equipo.oc = filter.oc)) or 
-    ((filter.oc = '') and (equipo.oc <> ''))
 );";
 ?>
 
