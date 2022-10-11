@@ -27,7 +27,7 @@ if(isset($_GET['id'])){
             die( 'Consulta fallida');
         }
         $_SESSION['message'] = 'Elemento eliminado con exito';
-        header('location: ../inventarioTi/home.php');
+        header('location: ../inventarioti/home.php');
     }
 
 ?>

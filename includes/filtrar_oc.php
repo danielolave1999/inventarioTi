@@ -37,7 +37,7 @@ if(isset($_POST['filtrar_busqueda_oc'])){
                 <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
                 <td> <?php echo $row[ 'orden_compra' ]; ?> </td>
             <td> 
-                <a id='delete' onclick="borrar()" href="../inventarioti/delete_task.php?id=<?php echo $row['id_orden_serie'];?>">
+                <a id='delete' onclick="borrar()" href="../inventarioti/deleteOc.php?id=<?php echo $row['id_orden_serie'];?>">
                 <span class="material-symbols-outlined"> delete </span></a>
         
                 <a href="../inventarioti/edit_task.php?id=<?php echo $row['id_orden_serie'];?>">

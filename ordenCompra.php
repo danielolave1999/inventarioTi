@@ -52,4 +52,8 @@
                 </table>
             </div>
     </body>
+    <script type="text/javascript"> const borrar =()=>{ 
+        if (!confirm("¿Desea borrar este campo?")) { event.preventDefault();}};
+    </script>
+
 </html>

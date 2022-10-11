@@ -23,9 +23,7 @@ if(isset($_POST['filtrar_busqueda'])){
                     <a href="../inventarioti/edit_task.php?id=<?php echo $row['id_equipo'];?>">
                     <span class="material-symbols-outlined"> edit</span></a>
 
-                    <a href="../inventarioti/ordenCompra.php">
-                    <span class="material-symbols-outlined"> open_in_new </span>
-                </a>
+                   
 
                 </td>
             </tr>
@@ -83,9 +81,7 @@ if(isset($_POST['filtrar_busqueda'])){
         
                 <a href="../inventarioti/edit_task.php?id=<?php echo $row['id_equipo'];?>">
                 <span class="material-symbols-outlined"> edit </span></a>
-                <a href="../inventarioti/ordenCompra.php">
-                    <span class="material-symbols-outlined"> open_in_new </span>
-                </a>
+
             </td>
         </tr>
         <?php }
