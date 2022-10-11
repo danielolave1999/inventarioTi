@@ -1,6 +1,8 @@
 <form class="d-grid gap-2" action="./ordenCompra_task.php" method="post">
 <!-- CAMPO DEL ID  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Registrar una Orden de compra</strong></h4>
+    <hr class="border  border-1 opacity-50">
+
     <!-- CAMPO DE SERIE  -->
     <div class="form-group mb-4"> 
         <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>

@@ -4,9 +4,6 @@
         'error' => false,
         'mensaje' => ''
       ];
-
-    
-    
     try {
 
         $connect_sv = include 'conexiones/sv_local_connect.php';
@@ -42,20 +39,23 @@
               "id_equipo"   => $_GET['id'],
               "serie_equipo" => $_POST['serie_equipo'],
               "id_recinto" => $_POST['n_recinto'],
-              "tipo_equipo" => $_POST['tipo_equipo'],
-              "oc" => $_POST['orden_compra']
+              "tipo_equipo" => $_POST['tipo_equipo']
             ];
 
             $updateSQL = "UPDATE equipo SET
               serie_equipo = :serie_equipo,
               id_recinto = :id_recinto,
-              tipo_equipo = :tipo_equipo,
-              oc = :oc
+              tipo_equipo = :tipo_equipo
               WHERE id_equipo = :id_equipo";
            
       $consulta = $conexion->prepare($updateSQL);
-            
-      $consulta->execute($equipo);
+      // $consulta->execute($equipo);
+      if($consulta->execute($equipo)){
+        echo '<div class=" container alert alert-success d-flex alert-dismissible fade show align-items-center" role="alert">
+                    Cambios guardados exitosamente.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>';
+      }            
         }catch(PDOException $error){
                 echo '<div class=" container alert alert-danger d-flex alert-dismissible fade show align-items-center" role="alert">
                     <strong>Ha ocurrido un error inesperado. </strong> Verifique los campos y vuelva a intentarlo.
