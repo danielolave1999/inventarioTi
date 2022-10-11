@@ -1,7 +1,7 @@
 <?php 
         
     include('../vendor/autoload.php');
-    include('./consultaConFiltro.php');
+    include('../consultas/consultaConFiltro.php');
     include('../conexiones/conexionRim.php');
     use PhpOffice\PhpSpreadsheet\{Spreadsheet, IOFactory};
     $resultado = $conexion->query($consulta);
@@ -16,19 +16,13 @@
     $hojaActiva->getColumnDimension('C')->setWidth(15);
     $hojaActiva->setCellValue('C1','tipo_equipo');
     $hojaActiva->getColumnDimension('D')->setWidth(10);
-    $hojaActiva->setCellValue('D1','oc');
-    $hojaActiva->getColumnDimension('E')->setWidth(10);
-    $hojaActiva->setCellValue('E1','id_recinto');
-    $hojaActiva->getColumnDimension('F')->setWidth(10);
-    $hojaActiva->setCellValue('F1','fecha_ingreso');
+    $hojaActiva->setCellValue('D1','id_recinto');
     $fila = 2;
     while($filas = $resultado->fetch_assoc()){
         $hojaActiva->setCellValue('A'.$fila, $filas['id_equipo']);
         $hojaActiva->setCellValue('B'.$fila, $filas['serie_equipo']);
         $hojaActiva->setCellValue('C'.$fila, $filas['tipo_equipo']);
-        $hojaActiva->setCellValue('D'.$fila, $filas['oc']);
-        $hojaActiva->setCellValue('E'.$fila, $filas['id_recinto']);
-        $hojaActiva->setCellValue('F'.$fila, $filas['fecha_ingreso']);
+        $hojaActiva->setCellValue('D'.$fila, $filas['id_recinto']);
         $fila++;
     }
     $nombre = "registros.inventario_".date('Ymd') . ".xls";

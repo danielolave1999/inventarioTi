@@ -17,13 +17,13 @@
         <label for="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
         <input id="tipo_equipo" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" >
     </div>
-    <div class="mb-4">
+    <!-- <div class="mb-4">
         <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
         <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
         <?php
-            include('./options/ocOptionForHome.php'); 
+            // include('./options/ocOptionForHome.php'); 
         ?>
-    </div>
+    </div> -->
     <span style="display: flex; justify-content: center">
         <button type="submit"  id="exportar_excel"name="exportar_excel" class="btn bg-success btn-success" value="exportar_excel">
                 Exportar<span class="material-symbols-outlined" style="vertical-align: middle"> download </span>

@@ -6,7 +6,7 @@ if(!isset($_POST['filtrar_busqueda'])){
         include('./conexiones/conexionRim.php');
         $result_count = $conexion->query("SELECT COUNT(*) FROM `equipo`");
         $filas_count = $result_count->fetch_row();
-        include('./includes/consultaConFiltro.php');
+        include('./consultas/consultaConFiltro.php');
         $result = mysqli_query($conexion,$consulta);
         $filas = mysqli_num_rows($result);
         echo "
@@ -46,7 +46,7 @@ if(isset($_POST['filtrar_busqueda'])){
     include('./conexiones/conexionRim.php');
         $result_count = $conexion->query("SELECT COUNT(*) FROM `equipo`");
         $filas_count = $result_count->fetch_row();
-        include('./includes/consultaConFiltro.php');
+        include('./consultas/consultaConFiltro.php');
         $result = mysqli_query($conexion,$consulta);
         $filas = mysqli_num_rows($result);
         echo "

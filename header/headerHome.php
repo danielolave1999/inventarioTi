@@ -22,9 +22,6 @@
     <?php include('./nav/navHome.php'); 
     ?>
     <!-- CONTENEDOR  NUEVO REGISTRO-->
-
-  
-        
   </div>
     
     <div class="container mt-5">
@@ -57,15 +54,13 @@
             <table  class="table table-striped table-hover" >
                 <thead >
                     <?php 
-                        include('../inventarioTi/includes/consultaCount.php');
+                        // include('./includes/contadorFilas.php');
                     ?>
                     <tr >
                         <th>#</th>     
                         <th>Serie</th>
                         <th>Recinto</th>
                         <th>Tipo equipo</th>
-                        <th>Orden de compra</th>
-                        <th>Fecha ingreso</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>

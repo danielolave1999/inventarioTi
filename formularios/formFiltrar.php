@@ -20,14 +20,14 @@
         <input id="tipo_equipo" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" >
     </div>
     <!-- FITLTRADO DE orden compra  -->
-    <div class="form-group mb-4">
+    <!-- <div class="form-group mb-4">
         <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
         <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
         <?php
-            include('./options/ocOptionForHome.php'); 
+            // include('./options/ocOptionForHome.php'); 
         ?>
 
-    </div>
+    </div> -->
     <!-- BOTON DE FILTRAR  -->
     <span style="display: flex; justify-content: center">
         <span>

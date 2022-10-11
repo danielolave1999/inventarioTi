@@ -1,29 +1,21 @@
 <?php 
    include('../inventarioti/vendor/autoload.php');
-   include('consultaConFiltro.php');
+   include('contadorFilas.php');
    include('../inventarioti/conexiones/conexionRim.php');
-   include('consultaConFiltro.php');
    include('./conexiones/conexionRim.php');
    use PhpOffice\PhpSpreadsheet\{Spreadsheet, IOFactory};
 
-    // header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    // header("Content-Disposition: attachment;filename=$nombre");
-    // header('Cache-Control: max-age=0');
-if(isset($_POST['filtrar_busqueda']) && isset($_POST['filtrar_busqueda'])){
+if(isset($_POST['filtrar_busqueda'])){
    
     try {
         
-     
         $result = mysqli_query( $conexion, $consulta );
-       
         while($row = mysqli_fetch_array($result)) { ?>
               <tr>
                 <td> <?php echo $row[ 'id_equipo' ]; ?> </td>
                 <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
                 <td> <?php echo $row[ 'id_recinto' ]; ?> </td>
                 <td> <?php echo $row[ 'tipo_equipo' ]; ?> </td>
-                <td> <?php echo $row[ 'oc' ]; ?> </td>
-                <td> <?php echo $row[ 'fecha_ingreso' ]; ?> </td>
                 <td> 
                     <a id='delete' onclick="borrar()" href="../inventarioti/delete_task.php?id=<?php echo $row['id_equipo'];?>">
                     <span class="material-symbols-outlined"> delete </span></a>
@@ -76,7 +68,7 @@ if(isset($_POST['filtrar_busqueda']) && isset($_POST['filtrar_busqueda'])){
 }
  if (!isset($_POST['filtrar_busqueda'])) {
     
-    include('consultaVacia.php');
+    include('./consultas/consultaVacia.php');
     include('./conexiones/conexionRim.php');
     $result = mysqli_query( $conexion, $consulta );
     while($row = mysqli_fetch_array($result)) { ?>

@@ -1,12 +1,11 @@
 <?php 
-if(isset($_POST['filtrar_busqueda'])){
+if(isset($_POST['filtrar_busqueda']) ){
     
     $serie_equipo = $_POST['serie_equipo'];
     $id_recinto = $_POST['n_recinto'];
     $tipo_equipo = $_POST['tipo_equipo'];
-    $oc = $_POST['orden_compra'];
 
-    $consulta = "with filter AS( SELECT  '$serie_equipo' serie_equipo, '$id_recinto' id_recinto, '$tipo_equipo' tipo_equipo, '$oc' oc )  
+    $consulta = "with filter AS( SELECT  '$serie_equipo' serie_equipo, '$id_recinto' id_recinto, '$tipo_equipo' tipo_equipo  )  
  
  select equipo.* from equipo, filter
  
@@ -24,11 +23,8 @@ if(isset($_POST['filtrar_busqueda'])){
          (
              ((filter.tipo_equipo <> '') and (equipo.tipo_equipo = filter.tipo_equipo)) or 
              ((filter.tipo_equipo = '') and (equipo.tipo_equipo <> ''))
-             )
-             and 
-             (
-                 ((filter.oc <> '') and (equipo.oc = filter.oc)) or 
-                 ((filter.oc = '') and (equipo.oc <> ''))
+             
+            
                 );";
             }
     
@@ -37,9 +33,8 @@ if(isset($_POST['filtrar_busqueda'])){
                 $serie_equipo = $_POST['serie_equipo'];
                 $id_recinto = $_POST['n_recinto'];
                 $tipo_equipo = $_POST['tipo_equipo'];
-                $oc = $_POST['orden_compra'];
             
-                $consulta = "with filter AS( SELECT  '$serie_equipo' serie_equipo, '$id_recinto' id_recinto, '$tipo_equipo' tipo_equipo, '$oc' oc )  
+                $consulta = "with filter AS( SELECT  '$serie_equipo' serie_equipo, '$id_recinto' id_recinto, '$tipo_equipo' tipo_equipo )  
              
              select equipo.* from equipo, filter
              
@@ -57,11 +52,6 @@ if(isset($_POST['filtrar_busqueda'])){
                      (
                          ((filter.tipo_equipo <> '') and (equipo.tipo_equipo = filter.tipo_equipo)) or 
                          ((filter.tipo_equipo = '') and (equipo.tipo_equipo <> ''))
-                         )
-                         and 
-                         (
-                             ((filter.oc <> '') and (equipo.oc = filter.oc)) or 
-                             ((filter.oc = '') and (equipo.oc <> ''))
-                            );";
+                         );";
             }
 ?>

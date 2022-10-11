@@ -31,19 +31,17 @@
                 </div>
             </div>
         </div>
-    <div class=" col-md-12 mt-5  ">
+            <div class=" col-md-12 mt-5  ">
                 <table  class="table table-striped table-hover" >
                     <thead >
                         <?php 
-                            include('../inventarioTi/includes/consultaCount.php');
+                            // include('../inventarioTi/includes/contadorFilas.php');
                             ?>
                         <tr >
                             <th>#</th>     
                             <th>Serie</th>
                             <th>Recinto</th>
                             <th>Tipo equipo</th>
-                            <th>Orden de compra</th>
-                            <th>Fecha ingreso</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
