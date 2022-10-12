@@ -22,35 +22,17 @@
     <?php include('./nav/navHome.php'); 
     ?>
     <!-- CONTENEDOR  NUEVO REGISTRO-->
-  </div>
     
-    <div class="container mt-5">
+    <div class="container col-md-8 mt-5">
         <div class="row">
-            <div class="col-md-12">      
-                <div class="card card-body ">
+            <div class="card card-body ">
                     <!-- FORMULARIO DE REGISTRO  -->
                     <?php include('./formularios/formRegistro.php') ?>
-                </div>
-                </div>
-                    <!-- COLUMNA FILTRAR  -->
-                <!-- <div class="col-md-4 ">
-                    <div class="card card-body ">
-                        <?php
-                        //  include('./formularios/formFiltrar.php')
-                         ?>
-                    </div>
-                </div>
-                 FORMULARIO EXPORTAR EXCEL  
-                <div class="col-md-4 ">
-                    <div class="card card-body">
-                        <?php
-                        //  include('./formularios/formExport.php') 
-                         ?>
-                    </div> -->
-                </div>
+            </div>
+                    
+        </div>
             <!-- COLUMNA TABLA  -->
-            <!-- <hr class="border border-primary border-3 opacity-75 mt-5 "> -->
-        <div class=" col-md-12 mt-5  ">
+        <div class="container col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >
                 <thead >
                     <?php 
@@ -59,13 +41,17 @@
                     <tr >
                         <th>#</th>     
                         <th>Serie</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
                         <th>Recinto</th>
-                        <th>Tipo equipo</th>
+                        <th>Servicio</th>
+                        <th>Recepciona</th>
+                        <th>Entrega</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
-                    <?php include('./includes/filtrar_task.php');?>       
+                    <?php include('./includes/mostrarTodo.php');?>       
                 </tbody>
             </table>
         </div>

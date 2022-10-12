@@ -9,7 +9,7 @@
 
         <div class="mb-4 col-auto">
             <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>
-            <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus>                
+            <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" >                
         </div>
         <!-- FITLTRADO DE orden compra  -->
         <div class="mb-4 col-auto">

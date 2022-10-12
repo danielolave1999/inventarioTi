@@ -8,6 +8,46 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
     <!-- <--Fonts Icon-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="http://10.7.120.220/Recursos/Scripts/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $serie_equipo = document.getElementById('serie_equipo');
+            $orden_compra = document.getElementById('orden_compra');
+            $("#serie_equipo").keypress(function(event){
+                event.preventDefault;
+                if(event.which == 13){
+                    if($("#orden_compra").val()==''){
+                        alert("Debe indicar orden de compra")
+                        return false;
+                    }
+                    var valor ={
+                        prueba : 'valor del objeto'
+                    }
+                    if($(this).val()!=''){
+                        console.log("hola\n");
+                        $.ajax({
+                        type: 'POST', 
+                        url:  'getDatos.php',
+                        data: "valor=" + valor,
+                        success: function(response){
+                            console.log(response)
+                        }
+                        });
+                        $(this).val(""); 
+                    }else{
+                        alert("Debe indicar un valor válido")
+                    }
+                    
+                    $(this).focus();
+                    return false;
+                }
+            })
+        })
+        function enviarDatos(){
+            
+
+        }
+    </script>
 </head>
 <body>
 <!-- Navegación  -->
@@ -24,10 +64,10 @@
                 </div>
             </div>
             <div class="col-md-12 mt-5">
-                <div class="card card-body border border-secondary ">
-                    <!-- FORMULARIO PARA EDITAR  -->
+                <!-- <div class="card card-body border border-secondary ">
+                     FORMULARIO PARA EDITAR  -->
                     <?php
-                        include('./formularios/formFiltrarOc.php');
+                        // include('./formularios/formFiltrarOc.php');
                     ?>
                 </div>
             </div>

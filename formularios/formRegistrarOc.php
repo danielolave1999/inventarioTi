@@ -1,21 +1,23 @@
-<form class="d-grid gap-2" action="./ordenCompra_task.php" method="post">
+
+<form id="frm_registro_oc" class="d-grid gap-2" action="./ordenCompra_task.php" method="post">
 <!-- CAMPO DEL ID  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Registrar una Orden de compra</strong></h4>
     <hr class="border  border-1 opacity-50">
 
     <!-- CAMPO DE SERIE  -->
-    <div class="form-group mb-4"> 
-        <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-        <input type="text" class="form-control" id="serie_equipo" name="serie_equipo" value="" placeholder="Ingrese la serie del equipo" required>
-    </div>  
-    <!-- CAMPO DE ORDEN DE COMPRA  -->
     <div class="form-group mb-4">
         <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
         <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control" value="" required></input>
         <?php
             include('./options/ocOptionForHome.php'); 
             ?>
-    </div>                                                   
+    </div>
+ 
+    <!-- CAMPO DE ORDEN DE COMPRA  -->
+    <div class="form-group mb-4"> 
+        <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
+        <input type="text" class="form-control" id="serie_equipo" name="serie_equipo" value="" placeholder="Ingrese la serie del equipo" required autofocus>
+    </div>                                             
     <!-- BOTON  -->
     <span class="d-grid gap-2 d-md-flex"> 
             <button type="submit" class="btn btn-primary d-flex align-items-center" name="oc_serie_btn" value="Guardar Cambios">

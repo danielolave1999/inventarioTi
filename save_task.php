@@ -7,8 +7,12 @@
             
              // VARIABLES DEL FORMULARIO 
             $serie_equipo = $_POST['serie_equipo'];
+            $marca = $_POST[''];
+            $modelo = $_POST['modelo'];
             $ubicacion = $_POST['n_recinto'];
-            $tipo_equipo = $_POST['tipo_equipo'];
+            $servicio = $_POST['servicio'];
+            $recepciona = $_POST['recepciona'];
+            $entrega = $_POST['entrega'];
             // $orden_compra = $_POST['orden_compra'];
 
             // CONEXION A BASE DE DATOS 
@@ -18,8 +22,8 @@
             $conexion ->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             
                 // INSERT A TABLA EQUIPO 
-                $sql = "INSERT INTO equipo (serie_equipo, tipo_equipo,  id_recinto) 
-                        VALUES ('$serie_equipo', '$tipo_equipo',  '$ubicacion')";
+                $sql = "INSERT INTO equipo (serie_equipo, marca, modelo, id_recinto, servicio, recepciona, entrega) 
+                        VALUES ('$serie_equipo', '$marca',  '$modelo',  '$ubicacion',  '$servicio',  '$recepciona', '$entrega')";
                 
                 if ($_POST['serie_equipo']!='') {
                     $conexion->exec($sql);

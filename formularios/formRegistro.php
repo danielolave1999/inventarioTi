@@ -1,35 +1,70 @@
 
+
 <form class="d-grid gap-2" action="save_task.php"  method="POST" enctype="multipart/form-data">
     <!-- REGISTRO DE SERIE  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un nuevo registro</strong></h4>
     <hr class="border  border-1 opacity-50">
-    <div class="form-group mb-4">
-        <label for="serie_equipo" class="form-label"><strong>Serie de equipo</strong></label>
-        <input id="serie_equipo" type="text" name="serie_equipo" class="form-control" placeholder="Ingrese la serie del equipo" autofocus required>
+    <div class="row ">
+        <div class="col-4" style="border-right:2px whitesmoke solid;">
+            <div class=" mb-4">
+                <label for="serie_equipo" list="serie_equipo" class="form-label"><strong>Serie equipo</strong></label><br>
+                <?php 
+                    include('./options/marcaOption.php');
+                ?>  
+            </div>
+           
+            <div class=" mb-4">
+                <label for="marca" list="marcas" class="form-label"><strong>Marca</strong></label><br>
+                <?php 
+                    include('./options/marcaOption.php');
+                ?>  
+            </div>
+            <div class=" mb-4">
+                <label for="modelo" list="modelos" class="form-label"><strong>Modelo</strong></label>
+                <?php 
+                    include('./options/modeloOption.php');
+                ?>  
+            </div>
+            <div class=" mb-4">
+                <label for="tipo_equipo" list="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
+                <?php 
+                    include('./options/tipoEquipoOption.php');
+                ?>  
+            </div>
+        </div>
+        <div class="col-4" style="border-right:2px whitesmoke solid;">
+            <div class=" mb-4">
+                <label for="ubicacion" list="ubicaciones" class="form-label"><strong>Recinto</strong></label><br>
+                <?php 
+                    include('./options/recintoOption.php');
+                ?>  
+            </div>
+            <div class=" mb-4">
+                <label for="servicio" list="servicios" class="form-label"><strong>Servicio</strong></label><br>
+                <?php 
+                      include('./options/servicioOption.php');
+                ?>  
+            </div>
+        </div>
+        <div class="col-4">
+
+            <div class=" mb-4">
+                <label for="recepciona" class="form-label"><strong>Recepciona</strong></label>
+                <input id="recepciona" type="text" name="recepciona" class="form-control" placeholder="Responsable de la recepcion"  required>
+            </div>
+            <div class=" mb-4">
+                <label for="entrega" class="form-label"><strong>Entrega</strong></label>
+                <input id="entrega" type="text" name="entrega" class="form-control" placeholder="Responsable de la entrega"  required>
+            </div>
+        </div>
     </div>
-    <!-- REGISTRO DE RECINTO  -->
-    <div class="form-group mb-4">
-        <label for="ubicacion" list="ubicaciones" class="form-label"><strong>Recinto</strong></label><br>
-        <?php include('./options/recintosOptionForHome.php');?>  
-    </div>
-    <!-- REGISTRO DE EQUIPO  -->
-    <div class="form-group mb-4">
-        <label for="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
-        <input id="tipo_equipo" list="ubicaciones" type="text" name="tipo_equipo" class="form-control" placeholder="Ingrese el tipo de equipo" required>
-    </div>
-    <!-- REGISTRO DE OC  -->
-    <!-- <div class="form-group mb-4">
-        <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
-        <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
-        <?php
-            // include('./options/ocOptionForHome.php'); 
-        ?>
-    </div> -->
-    <!-- BOTON DE REGISTRO  -->
     <span style="display: flex; justify-content: center">
         <button type="submit" class="btn btn-primary d-flex align-items-center" name="save_task" value="Guardar registros">
             Guardar <span class="material-symbols-outlined"> save</span>
         </button>
     </span>
+  </div>
+    <!-- BOTON DE REGISTRO  -->
+    
  
 </form>

@@ -1,8 +1,8 @@
 <?php
 
     if (isset($_POST['oc_serie_btn'])){
-        include('./ordenCompra.php');        
         
+        include('./ordenCompra.php');        
         try {
             
              // VARIABLES DEL FORMULARIO 
@@ -18,11 +18,11 @@
                 // INSERT A TABLA EQUIPO 
                 $sql = "INSERT INTO orden_serie (serie_equipo, orden_compra) 
                         VALUES ('$serie_equipo', '$orden_compra');";
-                
+                    $respuesta = new stdClass();
                     $conexion->exec($sql);
                     $lastIdEquipo = $conexion->lastInsertId();
+                    echo json_encode($respuesta);
 
-                
                 } catch (PDOException $e) {
                     echo $sql . "<br>" . $e->getMessage();
                     $conexion = null;

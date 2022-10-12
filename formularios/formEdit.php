@@ -22,6 +22,7 @@
                             <label for="tipo_equipo" class="control-label"><strong>Tipo del equipo</strong></label>
                             <input type="text" class="form-control" id="tipo_equipo" name="tipo_equipo" value="<?php echo $equipo['tipo_equipo'] ?>" placeholder="Edite el tipo del producto">
                         </div>    
+                                                  
                         <!-- BOTON  -->
                         <span class="d-grid gap-2 d-md-flex"> 
                                 <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit" value="Guardar Cambios">

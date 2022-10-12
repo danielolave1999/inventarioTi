@@ -1,6 +1,6 @@
 <style>
-        nav.navbar {background-color: #0275d8;}
-        a.navbar-brand {color: white;font-size: 2.3em;font-weight:bold;}
+        nav.navbar {background-color: #0275d8; max-height: 80px; }
+        a.navbar-brand {color: white;font-size: 2.3em;font-weight:bold; }
         input.btn{background-color: #0d6efd;border:none;}
         .btn button:hover{background-color:white;}
         .navbar a:hover{color: white;}
@@ -23,7 +23,7 @@
       </div>
       <div class="col-sm text-center">
         <div class=" d-flex p-2">            
-          <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario HPM</a>
+          <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario TI</a>
         </div>
       </div>
       <div class="col-sm text-end">
@@ -36,11 +36,21 @@
       </div>
     </div>
   </div>
+  
 </nav>
 <div class="container text-center">
   <div class="row align-items-start">
   <div class="col">
       <a class="nav-link" href="../inventarioti/home.php">Inicio</a>
+    </div>
+    <div class="col">
+      <a class="nav-link" href="../inventarioti/pantallas/ingresarModelo.php">Ingresar Modelo</a>
+    </div>
+    <div class="col">
+      <a class="nav-link" href="../inventarioti/pantallas/ingresarMarca.php">Ingresar Marca</a>
+    </div>
+    <div class="col">
+      <a class="nav-link" href="../inventarioti/pantallas/ingresarProveedor.php">Ingresar Proveedor</a>
     </div>
     <div class="col">
       <a class="nav-link" href="../inventarioti/filtrar_exportar.php">Exportar/Filtrar</a>
