@@ -43,34 +43,24 @@
                 }
             })
         })
-        function enviarDatos(){
-            
-
-        }
     </script>
 </head>
 <body>
 <!-- Navegación  -->
     <?php include('./nav/navHome.php'); ?>
+    
     <!-- CONTENEDOR  -->
     <div class="container mt-5">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-6">
                 <div class="card card-body border border-primary">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
-                        include('./formularios/formRegistrarOc.php');
+                        include('./formularios/formRegistrarSerie.php');
                     ?>
                 </div>
             </div>
-            <div class="col-md-12 mt-5">
-                <!-- <div class="card card-body border border-secondary ">
-                     FORMULARIO PARA EDITAR  -->
-                    <?php
-                        // include('./formularios/formFiltrarOc.php');
-                    ?>
-                </div>
-            </div>
+        </div>
             <div class=" col-md-12 mt-5  ">
                 <table  class="table table-striped table-hover" >
                     <thead >
@@ -81,12 +71,13 @@
                             <th>#</th>
                             <th>Serie</th>
                             <th>Orden de Compra</th>
+                            <th>Guia despacho</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider">
                         <?php
-                            include('./includes/filtrar_oc.php');
+                            include('./includes/mostrarTabla-orden_serie.php');
                         ?>       
                     </tbody>
                 </table>

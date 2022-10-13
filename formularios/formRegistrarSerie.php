@@ -1,5 +1,5 @@
 
-<form id="frm_registro_oc" class="d-grid gap-2" action="./ordenCompra_task.php" method="post">
+<form id="frm_registro_oc" class="d-grid gap-2" action="../inventarioti/guardarRegistros/guardar_serie.php" method="post">
 <!-- CAMPO DEL ID  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Registrar una Orden de compra</strong></h4>
     <hr class="border  border-1 opacity-50">
@@ -12,11 +12,14 @@
             include('./options/ocOptionForHome.php'); 
             ?>
     </div>
- 
-    <!-- CAMPO DE ORDEN DE COMPRA  -->
+    <div class="form-group mb-4"> 
+        <label for="guia_despacho" class="control-label"><strong>Guia de despacho</strong></label>
+        <input type="text" class="form-control" id="guia_despacho" name="guia_despacho"  placeholder="Ingrese la guia de despacho" >
+    </div>  
+
     <div class="form-group mb-4"> 
         <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-        <input type="text" class="form-control" id="serie_equipo" name="serie_equipo" value="" placeholder="Ingrese la serie del equipo" required autofocus>
+        <input type="text" class="form-control" id="serie_equipo" name="serie_equipo"  placeholder="Ingrese la serie del equipo" required autofocus>
     </div>                                             
     <!-- BOTON  -->
     <span class="d-grid gap-2 d-md-flex"> 

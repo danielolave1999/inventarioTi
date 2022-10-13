@@ -7,9 +7,10 @@
     <div class="row ">
         <div class="col-4" style="border-right:2px whitesmoke solid;">
             <div class=" mb-4">
-                <label for="serie_equipo" list="serie_equipo" class="form-label"><strong>Serie equipo</strong></label><br>
+                <label for="serie_equipo"  class="form-label"><strong>Serie equipo</strong></label><br>
+                <input id="serie_equipo" list="series" name="serie_equipo" rows="2" placeholder="Ingrese la serie" class="form-control" value="" required></input>
                 <?php 
-                    include('./options/marcaOption.php');
+                    include('./options/serieOption.php');
                 ?>  
             </div>
            
@@ -34,7 +35,7 @@
         </div>
         <div class="col-4" style="border-right:2px whitesmoke solid;">
             <div class=" mb-4">
-                <label for="ubicacion" list="ubicaciones" class="form-label"><strong>Recinto</strong></label><br>
+                <label for="recinto" list="recintos" class="form-label"><strong>Recinto</strong></label><br>
                 <?php 
                     include('./options/recintoOption.php');
                 ?>  
@@ -47,14 +48,13 @@
             </div>
         </div>
         <div class="col-4">
-
             <div class=" mb-4">
                 <label for="recepciona" class="form-label"><strong>Recepciona</strong></label>
-                <input id="recepciona" type="text" name="recepciona" class="form-control" placeholder="Responsable de la recepcion"  required>
+                <input id="recepciona" type="text" name="recepciona" class="form-control" value="Daniel" placeholder="Responsable de la recepcion"  required>
             </div>
             <div class=" mb-4">
                 <label for="entrega" class="form-label"><strong>Entrega</strong></label>
-                <input id="entrega" type="text" name="entrega" class="form-control" placeholder="Responsable de la entrega"  required>
+                <input id="entrega" type="text" name="entrega" class="form-control" value="Javier" placeholder="Responsable de la entrega"  required>
             </div>
         </div>
     </div>

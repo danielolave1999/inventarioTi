@@ -14,8 +14,6 @@ session_start();
 if(isset($_GET['id'])){
     $id = $_GET['id'];
     include('./conexiones/conexionRim.php');
-    $conexion;
-    
     ?>
 
     <?php

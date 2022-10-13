@@ -1,13 +1,12 @@
 <?php 
-
-    $consulta = " SELECT distinct serie_equipo
-    FROM m_rim.orden_serie where serie_equipo != 'null';";
     include('./conexiones/conexionRim.php');
+
+    $consulta = "SELECT distinct id_orden_serie, serie_equipo
+    FROM m_rim.orden_serie where serie_equipo != '';";
     $result = mysqli_query( $conexion, $consulta );
-    //echo "<select class='form-select' name='ubicacion' id='ubicacion'>";
-    echo "<datalist class='form' name='serie_equipo' id='serie_equipo'>";
+    echo "<datalist class='form' name='serie_equipo' id='series'>";
     while($row = mysqli_fetch_array($result)) {
-        echo "<option value='".$row[ 'id_' ]."'>".$row[ 'oc' ]." (".$row['oc_proveedor'].")"."</option>";
+        echo "<option value='".$row[ 'id_orden_serie' ]."'>".$row[ 'serie_equipo' ]." (".$row['id_orden_serie'].")"."</option>";
     }
     echo "</datalist>";
 ?>

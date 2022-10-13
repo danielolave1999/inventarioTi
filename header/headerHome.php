@@ -29,29 +29,30 @@
                     <!-- FORMULARIO DE REGISTRO  -->
                     <?php include('./formularios/formRegistro.php') ?>
             </div>
-                    
         </div>
             <!-- COLUMNA TABLA  -->
         <div class="container col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >
                 <thead >
                     <?php 
-                        // include('./includes/contadorFilas.php');
+                        include('./includes/contadorFilas.php');
                     ?>
                     <tr >
-                        <th>#</th>     
-                        <th>Serie</th>
-                        <th>Marca</th>
-                        <th>Modelo</th>
+                        <!-- <th>Nombre</th>
+                        <th>Serie</th> -->
+                        <th>Serie Equipo</th>
+                        <th>Tipo</th>
                         <th>Recinto</th>
                         <th>Servicio</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
                         <th>Recepciona</th>
                         <th>Entrega</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
-                    <?php include('./includes/mostrarTodo.php');?>       
+                    <?php include('./includes/mostrarTablaHome.php');?>       
                 </tbody>
             </table>
         </div>
@@ -61,9 +62,6 @@
     <script type="text/javascript"> const borrar =()=>{ 
         if (!confirm("¿Desea borrar este campo?")) { event.preventDefault();}};
     </script>
-
-    
-
     </body>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js" integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz" crossorigin="anonymous"></script>
