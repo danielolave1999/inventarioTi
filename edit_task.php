@@ -37,15 +37,25 @@
 
             $equipo = [
               "id_equipo"   => $_GET['id'],
-              "serie_equipo" => $_POST['serie_equipo'],
-              "id_recinto" => $_POST['n_recinto'],
-              "tipo_equipo" => $_POST['tipo_equipo']
+              "id_serie_equipo" => $_POST['serie_equipo'],
+              "id_tipo_equipo" => $_POST['tipo_equipo'],
+              "id_marca" => $_POST['marca'],
+              "id_modelo" => $_POST['modelo'],
+              "id_recinto" => $_POST['recinto'],
+              "id_servicio" => $_POST['servicio'],
+              "recepciona" => $_POST['recepciona'],
+              "entrega" => $_POST['entrega'],
             ];
 
             $updateSQL = "UPDATE equipo SET
-              serie_equipo = :serie_equipo,
+              id_serie_equipo = :id_serie_equipo,
+              id_tipo_equipo = :id_tipo_equipo,
+              id_marca = :id_marca,
+              id_modelo = :id_modelo,
               id_recinto = :id_recinto,
-              tipo_equipo = :tipo_equipo
+              id_servicio = :id_servicio,
+              recepciona = :recepciona,
+              entrega = :entrega,
               WHERE id_equipo = :id_equipo";
            
       $consulta = $conexion->prepare($updateSQL);

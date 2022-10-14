@@ -2,7 +2,7 @@
     
 $consulta = "SELECT 	 
                 id_equipo,
-                orden_serie.id_orden_serie,
+                orden_serie.serie_equipo,
                 tipo_equipo.nombre_tipo,
                 recinto.ubicacion,
                 servicios.nombre_servicio,

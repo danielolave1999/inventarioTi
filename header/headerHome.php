@@ -19,11 +19,12 @@
   </head>
   <body>
     <!-- Navegación  -->
-    <?php include('./nav/navHome.php'); 
+    <?php 
+    // include('./nav/navHome.php'); 
     ?>
     <!-- CONTENEDOR  NUEVO REGISTRO-->
     
-    <div class="container col-md-8 mt-5">
+    <div class="container col-md-6 mt-5">
         <div class="row">
             <div class="card card-body ">
                     <!-- FORMULARIO DE REGISTRO  -->
