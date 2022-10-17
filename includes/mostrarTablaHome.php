@@ -5,6 +5,8 @@
     while($row = mysqli_fetch_array($result)) { ?>
         <tr>
             <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
+            <td> <?php echo $row[ 'orden_compra' ]; ?> </td>
+            <td> <?php echo $row[ 'guia_despacho' ]; ?> </td>
             <td> <?php echo $row[ 'nombre_tipo' ]; ?> </td>
             <td> <?php echo $row[ 'ubicacion' ]; ?> </td>
             <td> <?php echo $row[ 'nombre_marca' ]; ?> </td>

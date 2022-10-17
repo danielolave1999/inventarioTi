@@ -12,7 +12,6 @@ $consulta = "
                 modelos.nombre_modelo,
                 recepciona,
                 entrega
-
                 FROM ((((((equipo
                 INNER JOIN orden_serie ON equipo.id_serie_equipo = orden_serie.id_orden_serie)
                 INNER JOIN tipo_equipo ON equipo.id_tipo_equipo= tipo_equipo.id_tipo_equipo)
