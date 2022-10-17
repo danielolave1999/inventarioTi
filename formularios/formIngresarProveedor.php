@@ -1,5 +1,4 @@
-<form class="mt-5" method="POST" action="../guardarRegistros/guardar_proveedor.php">
-
+<form class="mt-5" method="POST" action="/inventarioti/crud/guardarRegistros/guardar_proveedor.php">
 <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un proveedor</strong></h4>
   
     <hr class="border  border-1 opacity-50">

@@ -1,8 +1,10 @@
 <?php 
-    
-$consulta = "SELECT 	 
+$consulta = "   
+                SELECT 	 
                 id_equipo,
                 orden_serie.serie_equipo,
+                orden_serie.orden_compra,
+                orden_serie.guia_despacho,
                 tipo_equipo.nombre_tipo,
                 recinto.ubicacion,
                 servicios.nombre_servicio,

@@ -23,7 +23,7 @@
                         return false;
                     }
                     
-                    var valor =  $serie_equipo, $orden_compra, $guia_despacho;
+                    let valor =  $serie_equipo, $orden_compra, $guia_despacho;
                         
                     if($(this).val()!=''){
                         console.log("hola\n");

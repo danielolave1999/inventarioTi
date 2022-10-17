@@ -1,5 +1,4 @@
-<form class="mt-5" method="POST" action="../guardarRegistros/guardar_marca.php">
-
+<form class="mt-5" method="POST" action="\inventarioTi\crud\guardarRegistros\guardar_marca.php">
 <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar una Marca</strong></h4>
   
     <hr class="border  border-1 opacity-50">

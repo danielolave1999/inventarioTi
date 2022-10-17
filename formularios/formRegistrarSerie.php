@@ -7,9 +7,9 @@
     <!-- CAMPO DE SERIE  -->
     <div class="form-group mb-4">
         <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
-        <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control" value="" required></input>
+        <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
         <?php
-            include('./options/ocOptionForHome.php'); 
+            include('./formularios/options/ocOptionForHome.php'); 
             ?>
     </div>
     <div class="form-group mb-4"> 
@@ -18,8 +18,8 @@
     </div>  
 
     <div class="form-group mb-4"> 
-        <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-        <input type="text" class="form-control" id="serie_equipo" name="serie_equipo"  placeholder="Ingrese la serie del equipo" required autofocus>
+        <label for="serie" class="control-label"><strong>Serie de Equipo</strong></label>
+        <input type="text" class="form-control" id="serie" name="serie"  placeholder="Ingrese la serie del equipo" required autofocus>
     </div>                                             
     <!-- BOTON  -->
     <span class="d-grid gap-2 d-md-flex"> 

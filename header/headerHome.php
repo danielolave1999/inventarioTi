@@ -42,6 +42,8 @@
                         <!-- <th>Nombre</th>
                         <th>Serie</th> -->
                         <th>Serie Equipo</th>
+                        <th>Orden Compra</th>
+                        <th>Guia Despacho</th>
                         <th>Tipo</th>
                         <th>Recinto</th>
                         <th>Servicio</th>
