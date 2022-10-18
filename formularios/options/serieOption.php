@@ -1,5 +1,5 @@
 <?php 
-    include('./conexiones/conexionRim.php');
+    include('../conexiones/conexionRim.php');
 
     $consulta = "SELECT distinct id_orden_serie, serie_equipo
     FROM m_rim.orden_serie where serie_equipo != '';";

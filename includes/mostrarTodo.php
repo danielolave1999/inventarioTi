@@ -18,7 +18,7 @@ if(isset($_POST['filtrar_busqueda'])){
                     <a id='delete' onclick="borrar()" href="../inventarioti/delete_task.php?id=<?php echo $row['id_equipo'];?>">
                     <span class="material-symbols-outlined"> delete </span></a>
         
-                    <a href="../inventarioti/edit_task.php?id=<?php echo $row['id_equipo'];?>">
+                    <a href="../pantallas/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
                     <span class="material-symbols-outlined"> edit</span></a>
                 </td>
             </tr>
@@ -45,7 +45,7 @@ if(isset($_POST['filtrar_busqueda'])){
                 <a id='delete' onclick="borrar()" href="../inventarioti/delete_task.php?id=<?php echo $row['id_equipo'];?>">
                 <span class="material-symbols-outlined"> delete </span></a>
         
-                <a href="../inventarioti/edit_task.php?id=<?php echo $row['id_equipo'];?>">
+                <a href="../pantallas/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
                 <span class="material-symbols-outlined"> edit </span></a>
 
             </td>

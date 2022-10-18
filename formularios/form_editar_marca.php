@@ -20,7 +20,7 @@
             Volver <span class="material-symbols-outlined">undo</span>
         </a>
 
-        <a class="btn btn-primary d-flex align-items-center float-sm-end" href="../../home.php">
+        <a class="btn btn-primary d-flex align-items-center float-sm-end" href="../../pantallas/home.php">
             Ir al inicio <span class="material-symbols-outlined">undo</span>
         </a>
     </span> 

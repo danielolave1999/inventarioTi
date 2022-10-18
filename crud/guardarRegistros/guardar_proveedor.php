@@ -9,8 +9,6 @@
 
             // CONEXION A BASE DE DATOS 
             include('../../conexiones/conexionRim.php');
-
-            
                 // INSERT A TABLA EQUIPO 
                 $consulta = "INSERT INTO m_rim.proveedores (nombre_proveedor) 
                         VALUES ('$proveedor')";
@@ -20,29 +18,22 @@
                 $resultado = mysqli_query($conexion, $consulta);
                 try {
                     if ($resultado) {
-
-                        echo 
-                        "<script>
-                            alert('Se agregó un nuevo modelo');
-                            window.location= '../../pantallas/ingresarModelo.php'
-                        </script>";
+                        header('location: ../../pantallas/ingresarProveedor.php');
                     exit;
                     }
                 } catch (\Throwable $th) {
-    
                         echo  
                         "<script>
                             alert('No se pudo agregar el registro');
-                            window.location= '../../pantallas/ingresarModelo.php'
+                            window.location= '../../pantallas/ingresarProveedor.php'
                         </script>";
                     }
-                
                 } catch (PDOException $e) {
                     echo $consulta . "<br>" . $e->getMessage();
                     $conexion = null;
                 }
 
-    header('location: ../pantallas/ingresarproveedor.php');
+    header('location: ../../pantallas/ingresarProveedor.php');
     exit();
     
 }

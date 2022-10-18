@@ -9,5 +9,5 @@
     while($row = mysqli_fetch_array($result)) {
         echo "<option value='".$row[ 'oc' ]."'>".$row[ 'oc' ]." (".$row['oc_proveedor'].")"."</option>";
     }
-    echo "</datalist>"
+    echo "</datalist>";
 ?>

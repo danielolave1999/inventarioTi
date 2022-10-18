@@ -7,7 +7,7 @@
         <div class="form-group mb-4">
             <input id="proveedor" type="text" name="proveedor" class="form-control" placeholder="Ingrese el proveedor" autofocus required>
         </div>
-        <a class="btn btn-primary" href="../home.php">Volver al Inicio</a>
+        <a class="btn btn-primary" href="../pantallas/home.php">Volver al Inicio</a>
         <button class="btn btn-primary" type="submit" name="guardar_proveedor" value="Guardar proveedor">Guardar proveedor</button>
     </div>
 

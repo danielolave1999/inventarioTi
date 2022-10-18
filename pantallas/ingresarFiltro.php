@@ -11,22 +11,21 @@
 </head>
 <body>
     <!-- Navegación  -->
-        <?php 
-            include('./nav/navHome.php'); 
-        ?>
+    <?php include('../templates/nav/navHome.php'); ?>
+
         <div class="container mt-5">
             <div class="row">
 
                 <div class="col-md-6">
                     <div class="card card-body">
-                        <?php include('./formularios/formFiltrar.php');
+                        <?php include('../formularios/formFiltrar.php');
                     ?>
                 </div>
             </div>
             <div class="col-sm-6">
                 <div class="card card-body">
                     <?php 
-                            include('./formularios/formExport.php');
+                            include('../formularios/formExport.php');
                             ?>
                 </div>
             </div>
@@ -46,7 +45,7 @@
                         </tr>
                     </thead>
                     <tbody class="table-group-divider">
-                        <?php include('./includes/filtrar_task.php');?>       
+                        <?php include('../includes/filtrar_task.php');?>       
                     </tbody>
                 </table>
             </div>

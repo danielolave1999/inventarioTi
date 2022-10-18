@@ -1,7 +1,7 @@
 <?php 
     
     $consulta = "SELECT * FROM tipo_equipo";
-    include('./conexiones/conexionRim.php');
+    include('../conexiones/conexionRim.php');
     $result = mysqli_query( $conexion, $consulta );
     echo "<select class='form-control' name='tipo_equipo' id='tipo_equipo'>";
     echo "<option value=''>Seleccione el tipo:</option> ";

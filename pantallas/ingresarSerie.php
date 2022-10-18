@@ -79,7 +79,7 @@
 </head>
 <body>
 <!-- Navegación  -->
-    <?php include('./nav/navHome.php'); ?>
+    <?php include('../templates/nav/navHome.php'); ?>
     
     <!-- CONTENEDOR  -->
     <div class="container mt-5">
@@ -88,7 +88,7 @@
                 <div class="card card-body border border-primary">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
-                        include('./formularios/formRegistrarSerie.php');
+                        include('../formularios/formRegistrarSerie.php');
                     ?>
                 </div>
             </div>
@@ -109,7 +109,7 @@
                     </thead>
                     <tbody class="table-group-divider">
                         <?php
-                            include('./includes/mostrarTabla-orden_serie.php');
+                            include('../crud/mostrarRegistros/mostrarSerie.php');
                         ?>       
                     </tbody>
                 </table>

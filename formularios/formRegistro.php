@@ -1,6 +1,6 @@
 
 
-<form id="form" class="d-grid gap-2" action="../inventarioti/crud/guardarRegistros/guardar_registro.php"  method="POST" enctype="multipart/form-data">
+<form id="form" class="d-grid gap-2" action="../crud/guardarRegistros/guardar_registro.php"  method="POST" enctype="multipart/form-data">
     <!-- REGISTRO DE SERIE  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un nuevo registro</strong></h4>
     <hr class="border  border-1 opacity-50">
@@ -10,26 +10,26 @@
                 <label for="serie_equipo"  class="form-label"><strong>Serie equipo</strong></label><br>
                 <input id="serie_equipo" list="series" name="serie_equipo" placeholder="Ingrese la serie" class="form-control"  required></input>
                 <?php 
-                    include('./formularios/options/serieOption.php');
+                    include('../formularios/options/serieOption.php');
                 ?>  
             </div>
            
             <div class=" mb-4">
                 <label for="marca" list="marcas" class="form-label"><strong>Marca</strong></label><br>
                 <?php 
-                    include('./formularios/options/marcaOption.php');
+                    include('../formularios/options/marcaOption.php');
                 ?>  
             </div>
             <div class=" mb-4">
                 <label for="modelo" list="modelos" class="form-label"><strong>Modelo</strong></label>
                 <?php 
-                    include('./formularios/options/modeloOption.php');
+                    include('../formularios/options/modeloOption.php');
                 ?>  
             </div>
             <div class=" mb-4">
                 <label for="tipo_equipo" list="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
                 <?php 
-                    include('./formularios/options/tipoEquipoOption.php');
+                    include('../formularios/options/tipoEquipoOption.php');
                 ?>  
             </div>
         </div>
@@ -37,13 +37,13 @@
             <div class=" mb-4">
                 <label for="recinto" list="recintos" class="form-label"><strong>Recinto</strong></label><br>
                 <?php 
-                    include('./formularios/options/recintoOption.php');
+                    include('../formularios/options/recintoOption.php');
                 ?>  
             </div>
             <div class=" mb-4">
                 <label for="servicio" list="servicios" class="form-label"><strong>Servicio</strong></label><br>
                 <?php 
-                      include('./formularios/options/servicioOption.php');
+                      include('../formularios/options/servicioOption.php');
                 ?>  
             </div>
         </div>

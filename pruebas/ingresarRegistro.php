@@ -1,6 +1,6 @@
 <?php 
     session_start();
-    include('./conexiones/conexionRim.php');
+    include('../conexiones/conexionRim.php');
     $usuario = $_SESSION['usuario'];
     if(!isset($usuario)){
         header('location: index.php');
@@ -28,7 +28,7 @@
         <div class="row">
             <div class="card card-body ">
                     <!-- FORMULARIO DE REGISTRO  -->
-                    <?php include('./formularios/formRegistro.php') ?>
+                    <?php include('../formularios/formRegistro.php') ?>
             </div>
         </div>
             <!-- COLUMNA TABLA  -->
@@ -36,7 +36,7 @@
             <table  class="table table-striped table-hover" >
                 <thead >
                     <?php 
-                        include('./includes/contadorFilas.php');
+                        include('../includes/contadorFilas.php');
                     ?>
                     <tr >
                         <!-- <th>Nombre</th>
@@ -55,11 +55,10 @@
                     </tr>
                 </thead>
                 <tbody class="table-group-divider">
-                    <?php include('./includes/mostrarTablaHome.php');?>       
+                    <?php include('mostrarRegistro.php');?>       
                 </tbody>
             </table>
         </div>
-            
     </div>
     <!-- JS EVENTO BORRAR  -->
     <script type="text/javascript"> const borrar =()=>{ 

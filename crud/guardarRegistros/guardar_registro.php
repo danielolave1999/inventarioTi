@@ -4,7 +4,6 @@
         
         try {
             include('../../conexiones/conexionRim.php');
-            
             // VARIABLES DEL FORMULARIO 
             $serie_equipo = $_POST['serie_equipo'];
             $tipo_equipo = $_POST['tipo_equipo'];
@@ -20,22 +19,19 @@
                     VALUES ( '$serie_equipo', '$tipo_equipo', '$marca', '$modelo',  '$recinto',  '$servicio',  '$recepciona', '$entrega')";
 
             // $consulta_tabla_orden_serie = "SELECT id_orden_serie from m_rim.orden_serie";  
-
             if($conexion->connect_error){die("Error al conectar a la base de datos" .$conexion->connect_error );}
 
             try {
-                
                 $resultado = mysqli_query($conexion, $consulta);
                 if ($resultado) {
-                    header('location:/inventarioti/home.php');
+                    header('location: ../../pantallas/Home.php');
                 exit;
                 }
             } catch (\Throwable $th) {
-
                     echo 
                     "<script>
-                        alert('Error en el registro. Compruebe que la serie no haya sido registrada anteriormente');
-                        window.location= '/inventarioti/home.php'
+                        alert('Error en el registro. Compruebe que haya ingresado todos los campos del formulario. La serie no puede tener más de un registro');
+                        window.location= '../../pantallas/Home.php'
                      </script>";
                 }
                 } catch (PDOException $e) {

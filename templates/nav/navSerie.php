@@ -41,22 +41,22 @@
 <div class="container text-center">
   <div class="row align-items-start">
   <div class="col">
-      <a class="nav-link" href="../inventarioti/home.php">Inicio</a>
+      <a class="nav-link" href="../../inventarioti/pantallas/home.php">Inicio</a>
     </div>
     <div class="col">
-      <a class="nav-link" href="../inventarioti/pantallas/ingresarModelo.php">Ingresar Modelo</a>
+      <a class="nav-link" href="../pantallas/ingresarModelo.php">Ingresar Modelo</a>
     </div>
     <div class="col">
-      <a class="nav-link" href="../inventarioti/pantallas/ingresarMarca.php">Ingresar Marca</a>
+      <a class="nav-link" href="../pantallas/ingresarMarca.php">Ingresar Marca</a>
     </div>
     <div class="col">
-      <a class="nav-link" href="../inventarioti/pantallas/ingresarProveedor.php">Ingresar Proveedor</a>
+      <a class="nav-link" href="../pantallas/ingresarProveedor.php">Ingresar Proveedor</a>
     </div>
     <div class="col">
-      <a class="nav-link" href="../inventarioti/filtrar_exportar.php">Exportar/Filtrar</a>
+      <a class="nav-link" href="../pantallas/ingresarFiltro.php">Exportar/Filtrar</a>
     </div>
     <div class="col">
-      <a class="nav-link" href="../inventarioti/ordenCompra.php">Registrar Oc</a>
+      <a class="nav-link" href="../pantallas/ingresarSerie.php">Registrar Oc</a>
     </div>
 
   </div>

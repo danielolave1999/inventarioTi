@@ -6,7 +6,7 @@
       ];
     try {
 
-        $connect_sv = include 'conexiones/sv_local_connect.php';
+        $connect_sv = include '../../conexiones/sv_local_connect.php';
         $dsn = 'mysql:host=' . $connect_sv['db']['host'] . ';dbname=' . $connect_sv['db']['name'];
         $conexion = new PDO($dsn, $connect_sv['db']['user'], $connect_sv['db']['pass'], $connect_sv['db']['options']);
     
@@ -26,7 +26,8 @@
         $resultado['error'] = true;
         $resultado['mensaje'] = $error->getMessage();
       }
-      include('header/headerEdit.php');
+      include('../../formularios/form_editar_registro.php');
+      
       if(isset($_POST['submit'])){
         try{
             
