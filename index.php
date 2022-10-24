@@ -11,8 +11,8 @@
     
 </head>
 <body>
-<?php include('nav/navIndex.php'); 
-
+<?php     
+    include('templates/nav/navIndex.php');
 ?>
     <!-- CONTENEDOR  -->
    <div class="container w-50  mt-5">

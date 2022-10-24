@@ -1,7 +1,7 @@
 <?php 
-   include('../../inventarioti/conexiones/conexionRim.php');
-    include('../consultas/consultaTablaHome.php');
-    $result = mysqli_query( $conexion, $consulta );
+    include('../../inventarioti/conexiones/conexionRim.php');
+    include('../consultas/consultaRegistro.php');
+    $result = mysqli_query( $conexion, $consulta);
     while($row = mysqli_fetch_array($result)) { ?>
         <tr>
             <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
@@ -15,11 +15,14 @@
             <td> <?php echo $row[ 'recepciona' ]; ?> </td>
             <td> <?php echo $row[ 'entrega' ]; ?> </td>
             <td> 
-                <!-- <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php echo $row['id_equipo'];?>">
+                <!-- <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php 
+                // echo $row['id_equipo']
+                ;?>">
                 <span class="material-symbols-outlined"> delete </span></a> -->
-                <a href="../pantallas/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
-                <span class="material-symbols-outlined"> edit </span>Editar</a>
+                <button class="btn_editar"><a class="editbtn" id="btnEditar" data-toggle="modal" data-target="#editar" href="../crud/editarRegistros/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
+                <span id="editar_icono" class="material-symbols-outlined"> edit </span></a></button>
             </td>
         </tr>
         <?php }
+
 ?> 

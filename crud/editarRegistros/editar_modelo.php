@@ -14,7 +14,7 @@
         $sentencia = $conexion->prepare($updateSQL);
         $sentencia->execute();
         $modelo = $sentencia->fetch(PDO::FETCH_ASSOC);
-        
+        var_dump($updateSQL);
         if (!$modelo) {
           echo "Error";
           $resultado['error'] = true;
@@ -25,7 +25,8 @@
         $resultado['error'] = true;
         $resultado['mensaje'] = $error->getMessage();
       }
-      include('../editarRegistros/pantallas/editar_modelo.php');
+      include('../../pantallas/editar_modelo.php');
+
 
       if(isset($_POST['submit'])){
         try{

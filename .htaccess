@@ -1,4 +1,5 @@
 Options -Indexes
-ErrorDocument 403 /login/errores/error_403.html
+ErrorDocument 403 error_403.html
+ErrorDocument 404 /errores/error_404.html
 
 

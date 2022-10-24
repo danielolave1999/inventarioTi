@@ -7,52 +7,52 @@
 
     <div class="col ">
         <div class="form-group mb-4"> 
+            <?php 
+                include('../../consultas/consultaRegistro.php');
+            ?>
             <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-            <input type="text" class="form-control" id="serie_equipo" name="serie_equipo" value="<?php echo $equipo['id_serie_equipo'] ?>" placeholder="Edite la serie del equipo">
+            <input type="text" id="serie" class="form-control" id="serie_equipo" name="serie_equipo" value="" placeholder="Edite la serie del equipo" disabled>
+            <?php include('optionsEditar/serieOption.php');?>  
+
         </div> 
         <div class="form-group mb-4"> 
             <label for="marca" class="control-label"><strong>Marca</strong></label>
-            <!-- <input type="text" class="form-control" id="marca" name="marca"  value="<?php echo $equipo['id_recinto']?>" placeholder="Edite el recinto"> -->
-            <?php include('options/marcaOption.php');?>  
+            <?php include('optionsEditar/marcaOption.php');?>  
         </div>    
         <div class="form-group mb-4"> 
             <label for="modelo" class="control-label"><strong>Modelo</strong></label>
-            <!-- <input type="text" class="form-control" id="modelo" name="modelo"  value="<?php echo $equipo['id_recinto']?>" placeholder="Edite el recinto"> -->
-            <?php include('options/modeloOption.php');?>  
+            <?php include('optionsEditar/modeloOption.php');?>  
         </div>
         <div class="form-group mb-4"> 
             <label for="tipo_equipo" class="control-label"><strong>Tipo de equipo</strong></label>
-            <!-- <input type="text" class="form-control" id="tipo_equipo" name="tipo_equipo"  value="<?php echo $equipo['id_recinto']?>" placeholder="Edite el recinto"> -->
-            <?php include('options/tipoEquipoOption.php');?>  
+            <?php include('optionsEditar/tipoEquipoOption.php');?>  
         </div>
         <div class="form-group mb-4"> 
             <label for="recinto" class="control-label"><strong>Recinto</strong></label>
-            <!-- <input type="text" class="form-control" id="recinto" name="recinto"  value="<?php echo $equipo['id_recinto']?>" placeholder="Edite el recinto"> -->
-            <?php include('options/recintoOption.php');?>  
+            <?php include('optionsEditar/recintoOption.php');?>  
         </div>
         <div class="form-group mb-4"> 
             <label for="servicio" class="control-label"><strong>Servicio</strong></label>
-            <!-- <input type="text" class="form-control" id="servicio" name="servicio"  value="<?php echo $equipo['id_servicio']?>" placeholder="Edite el servicio"> -->
-            <?php include('options/servicioOption.php');?>  
+            <?php include('optionsEditar/servicioOption.php');?>  
         </div>                
         <!-- CAMPO DE TIPO DEL EQUIPO  -->                              
         <div class="form-group mb-4"> 
-            <label for="tipo_equipo" class="control-label"><strong>Recepciona</strong></label>
-            <input type="text" class="form-control" id="tipo_equipo" name="tipo_equipo" value="<?php echo $equipo['recepciona'] ?>" placeholder="Edite el tipo del producto">
+            <label for="recepciona" class="control-label"><strong>Recepciona</strong></label>
+            <input type="text" class="form-control" id="recepciona" name="recepciona" value="<?php echo $equipo['recepciona'] ?>" placeholder="Edite el tipo del producto">
         </div>    
         <div class="form-group mb-4"> 
-            <label for="tipo_equipo" class="control-label"><strong>Entrega</strong></label>
-            <input type="text" class="form-control" id="tipo_equipo" name="tipo_equipo" value="<?php echo $equipo['entrega'] ?>" placeholder="Edite el tipo del producto">
+            <label for="entrega" class="control-label"><strong>Entrega</strong></label>
+            <input type="text" class="form-control" id="entrega" name="entrega" value="<?php echo $equipo['entrega'] ?>" placeholder="Edite el tipo del producto">
         </div>    
         <!-- BOTON  -->
 
         <span class="d-grid gap-2 d-md-flex"> 
-                <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit" value="Guardar Cambios">
+                <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit_registro" value="Guardar Cambios">
                     Guardar Cambios <span class="material-symbols-outlined"> save</span>
                 </button>
 
-            <a class="btn btn-primary d-flex align-items-center float-sm-end" href="../pantallas/home.php">
-                Ir al inicio <span class="material-symbols-outlined">undo</span>
+            <a class="btn btn-primary d-flex align-items-center float-sm-end" href="../../pantallas/home.php">
+                Ir al inicio <span class="material-symbols-outlined">home</span>
             </a>
         </span> 
     </div>    

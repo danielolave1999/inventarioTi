@@ -25,7 +25,8 @@
         $resultado['error'] = true;
         $resultado['mensaje'] = $error->getMessage();
       }
-      include('../editarRegistros/pantallas/editar_marca.php');
+      include('../../pantallas/editar_marca.php');
+
 
       if(isset($_POST['submit'])){
         try{

@@ -24,7 +24,7 @@
         $resultado = mysqli_query ( $conexion, $consulta );
         $datos = mysqli_num_rows($resultado);
             if ($datos) {
-                header ( 'location:home.php' );
+                header('location: ./pantallas/home.php');
             } else {
                 include('index.php');
                 echo '

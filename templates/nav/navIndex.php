@@ -42,7 +42,7 @@
       </div>
       <div class="col">
         <div class=" d-flex p-2">            
-          <a href="home.php" class='navbar-brand h1'>Sistema de Gestión de Inventario TI</a>
+          <a  class='navbar-brand h1'>Sistema de Gestión de Inventario TI</a>
         </div>
       </div>
       <div class="col ">

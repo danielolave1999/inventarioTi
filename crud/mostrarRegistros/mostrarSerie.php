@@ -4,7 +4,6 @@
     $result = mysqli_query( $conexion, $consulta );
     while($row = mysqli_fetch_array($result)) { ?>
         <tr>
-            <td> <?php echo $row[ 'id_orden_serie' ]; ?> </td>
             <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
             <td> <?php echo $row[ 'orden_compra' ]; ?> </td>
             <td> <?php echo $row[ 'guia_despacho' ]; ?> </td>

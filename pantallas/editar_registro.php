@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
     <!-- <--Fonts Icon-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
 </head>
 
 <body>
@@ -19,14 +20,29 @@
                 <div class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
-                        include('../formularios/form_editar_registro.php');
+                        include('../../formularios/form_editar_registro.php');
                     ?>
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+        location.reload();
+        import '../crud/mostrarRegistros/mostrarRegistro.php';
+        import '../crud/editarRegistros/editar_registro.php';
+        $('.editbtn').on('click', function (){
+            $tr=$(this).closest('tr');
+            var datos = $tr.children("td").map(function (){
+                return $(this).text()
+            });
+            $('#serie_equipo').val(datos[0]);
+            $('#marcas').val(datos[1]);
+            $('#modelos').val(datos[2]);
+            $('#tipo_equipo').val(datos[3]);
+        });
+    </script>
 </body>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js" integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
 </html>

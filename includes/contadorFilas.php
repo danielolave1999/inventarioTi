@@ -3,7 +3,7 @@
 
     try {
         include('../conexiones/conexionRim.php');
-        include('../consultas/consultaConFiltro.php');
+        include('../consultas/consultaFiltro.php');
         $result_count = $conexion->query("SELECT COUNT(*) FROM `equipo`");
         $filas_count = $result_count->fetch_row();
         $result = mysqli_query($conexion,$consulta);
@@ -20,18 +20,9 @@
                 <hr>
                 <div class='grid text-center' >
                     <div class='row'>
-                        <div class='col-sm text-start'>
-                            <p class='mb-0 ' > 
-                                <strong>El número de filas actual es ( <code>$filas_count[0]</code> )</strong> 
-                            </p>
-                        </div>
-                        <div id='div_hpm'class='col-sm text-center'>
-                            <img src='../inventarioTi/img/logo_hpm_icon.png' alt='icono hpm' width='100px height='50px'>
-                        </div>
-
-                        <div class='col-sm text-end'>
+                        <div class='text-center col-sm text-end'>
                             <p class='mb-0'>
-                                <strong>( <code>$filas_count[0]</code> ) Número total de registros </strong>
+                                <strong> Número total de registros ( <code>$filas_count[0]</code> ) </strong>
                             </p>
                         </div>            
                     </div>

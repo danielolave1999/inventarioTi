@@ -19,7 +19,7 @@
                 <div class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
-                        include('../formularios/form_editar_registro.php');
+                     include('../../formularios/form_editar_proveedor.php');
                     ?>
                 </div>
             </div>

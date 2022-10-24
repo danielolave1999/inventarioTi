@@ -7,81 +7,19 @@
     <!-- <--Bootstrap--> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
     <!-- <--Fonts Icon-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <script src="http://10.7.120.220/Recursos/Scripts/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function(){
-            
-            $("#serie_equipo").keypress(function(event){
-                event.preventDefault;
-                $serie_equipo = document.getElementById('serie_equipo');
-            $orden_compra = document.getElementById('orden_compra');
-            $guia_despacho = document.getElementById('guia_despacho');
-                if(event.which == 13){
-                    if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
-                        alert("Debe indicar la orden de compra o la guia de despacho")
-                        return false;
-                    }
-                    
-                    let valor =  $serie_equipo, $orden_compra, $guia_despacho;
-                        
-                    if($(this).val()!=''){
-                        console.log("hola\n");
-                        $.ajax({
-                        type: 'POST', 
-                        url:  'getDatos.php',
-                        data: "valor=" + valor,
-                        success: function(response){
-                            console.log(response)
-                        }
-                        });
-                        $(this).val(""); 
-                    }else{
-                        alert("Debe indicar un valor válido")
-                    }
-                    
-                    $(this).focus();
-                    return false;
-                }
-            })
-            $(".oc_serie_btn").click(function(event){
-                event.preventDefault;
-                if(event.which == 13){
-                    if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
-                        alert("Debe indicar la orden de compra o la guia de despacho")
-                        return false;
-                    }
-                    
-                    var valor ={
-                        prueba : 'valor del objeto'
-                    }
-                    if($(this).val()!=''){
-                        console.log("hola\n");
-                        $.ajax({
-                        type: 'POST', 
-                        url:  'getDatos.php',
-                        data: "valor=" + valor,
-                        success: function(response){
-                            console.log(response)
-                        }
-                        });
-                        $(this).val(""); 
-                    }else{
-                        alert("Debe indicar un valor válido")
-                    }
-                    
-                    $(this).focus();
-                    return false;
-                }
-            })
-        })
-    </script>
+    <link rel="stylesheet" href="../css/styleNavHome.css">
+        <!-- GOOGLE ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <!-- CDN DataTable CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.css">
+    <script src="https://kit.fontawesome.com/d59f14aa6e.js" crossorigin="anonymous"></script>
+
 </head>
 <body>
 <!-- Navegación  -->
-    <?php include('../templates/nav/navHome.php'); ?>
-    
-    <!-- CONTENEDOR  -->
+    <?php     include('../templates/nav/navHome.php'); ?>
+<!-- CONTENEDOR  -->
     <div class="container mt-5">
         <div class="row">
             <div class="col-md-6">
@@ -94,17 +32,13 @@
             </div>
         </div>
             <div class=" col-md-12 mt-5  ">
-                <table  class="table table-striped table-hover" >
+                <table  id="dataTable" class="table-responsive" >
                     <thead >
-                        <?php 
-                            // include('../inventarioTi/includes/consultaCount.php');
-                            ?>
                         <tr >
-                            <th>#</th>
                             <th>Serie</th>
                             <th>Orden de Compra</th>
                             <th>Guia despacho</th>
-                            <th>Acciones</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider">
@@ -118,5 +52,19 @@
     <script type="text/javascript"> const borrar =()=>{ 
         if (!confirm("¿Desea borrar este campo?")) { event.preventDefault();}};
     </script>
-
+ <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
+        <script src="../DataTables/JSZip-2.5.0/jszip.min.js"></script>
+        <script src="../DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+        <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
+        <!-- JQUERY -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>     .
+        <!-- DATA TABLE  -->
+        <script src="../DataTables/datatables.min.js"></script>
+        <script src="../DataTables/DataTables-1.12.1/js/dataTables.bootstrap5.min.js"></script>
+        <script src="../js/dataTableSerie.js"></script>
+    </body>
+    <script type="text/javascript" charset="utf8" src="../DataTables/datatables.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
 </html>

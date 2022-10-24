@@ -26,7 +26,8 @@
         $resultado['mensaje'] = $error->getMessage();
       }
       // include('../editarRegistros/pantallas/editar_proveedor.php');
-      include('../../formularios/form_editar_proveedor.php');
+      include('../../pantallas/editar_proveedor.php');
+
 
 
       if(isset($_POST['submit'])){
