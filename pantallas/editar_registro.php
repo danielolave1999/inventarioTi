@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
 </head>
-
 <body>
     <!-- CONTENEDOR  -->
     <div class="container grid p-4">
@@ -28,9 +27,6 @@
     </div>
 
     <script>
-        location.reload();
-        import '../crud/mostrarRegistros/mostrarRegistro.php';
-        import '../crud/editarRegistros/editar_registro.php';
         $('.editbtn').on('click', function (){
             $tr=$(this).closest('tr');
             var datos = $tr.children("td").map(function (){

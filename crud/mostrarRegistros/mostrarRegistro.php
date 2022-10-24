@@ -19,8 +19,10 @@
                 // echo $row['id_equipo']
                 ;?>">
                 <span class="material-symbols-outlined"> delete </span></a> -->
-                <button class="btn_editar"><a class="editbtn" id="btnEditar" data-toggle="modal" data-target="#editar" href="../crud/editarRegistros/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
+                <button class="btn_editar"><a class="editbtn" id="btn_editar"  data-bs-toggle="modal" data-bs-target="#staticBackdrop" href="../crud/editarRegistros/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
                 <span id="editar_icono" class="material-symbols-outlined"> edit </span></a></button>
+                <button class="btn_editar"><a class="editbtn" id="btn_editar"  href="../crud/editarRegistros/editar_registro.php?id=<?php echo $row['id_equipo'];?>">
+                <span id="editar_icono" class="material-symbols-outlined"> edit </span>E</a></button>
             </td>
         </tr>
         <?php }

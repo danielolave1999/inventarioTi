@@ -19,6 +19,8 @@
     <!-- CDN DataTable CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.css">
     <script src="https://kit.fontawesome.com/d59f14aa6e.js" crossorigin="anonymous"></script>
+   <!-- JQUERY   -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
     <link rel="stylesheet" href="../css/styleNavHome.css">
     <link rel="stylesheet" href="../css/styleTabla.css">
 
@@ -62,42 +64,63 @@
                     }
                 }
             ?>
-            <div class="modal fade" tabindex="-1" >
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Modal title</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Modal body text goes here.</p>
-                    </div>
-                    
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Guardar</button>
-                    </div>
-                    </div>
-                </div>
-            </div>
-            <!-- <form id="form" name="form" method="POST"  action="index.php">
+            <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+  Launch static backdrop modal
+</button> -->
+
+<!-- Modal -->
+<div class="modal fade modal-xl" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Editar una registro</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <?php include('../formularios/form_editar_registro.php') ?>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Understood</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+    $('editbtn').on('click', function (){
+        $tr=$(this).closest('tr');
+        let datos= $tr.children("td").map(function(){
+            return ($this).text();
+        });
+        $('#serie_equipo').val(datos[0]);
+        $('#marcas').val(datos[1]);
+        $('#serie_equipo').val(datos[0]);
+        $('#serie_equipo').val(datos[0]);
+    });
+    
+</script>
+       
+<!-- <form id="form" name="form" method="POST"  action="index.php">
     marca
     <select name="buscar_marca" id="buscar_marca">
         <?php 
-           $consulta = "SELECT * FROM marcas";
-           include('../conexiones/conexionRim.php');
-           $result = mysqli_query( $conexion, $consulta );
+    //        $consulta = "SELECT * FROM marcas";
+    //        include('../conexiones/conexionRim.php');
+    //        $result = mysqli_query( $conexion, $consulta );
 
-           if (!isset($_POST['buscar_marca'])){$_POST['buscar_marca'] = '';}
+    //        if (!isset($_POST['buscar_marca'])){$_POST['buscar_marca'] = '';}
            
-        if($_POST['buscar_marca'] != ''){ ?>
+    //     if($_POST['buscar_marca'] != ''){ ?>
             
-        <option value="<?php echo $_POST['buscar_marca']; ?>"> <?php echo $_POST['buscar_marca'] ?> </option>
-        <?php } 
-        echo "<option value=''>Elija una marca: </option> ";
-        while($row = mysqli_fetch_array($result)) {
-        echo "<option value='".$row[ 'id_marca' ]."'>".$row[ 'nombre_marca' ] ." (".$row['id_marca'].")"."</option>";
-    } 
+    //     <option value="<?php 
+    // echo $_POST['buscar_marca']; ?>"> <?php
+    //  echo $_POST['buscar_marca'] ?> </option>
+    //     <?php
+    //  } 
+    //     echo "<option value=''>Elija una marca: </option> ";
+    //     while($row = mysqli_fetch_array($result)) {
+    //     echo "<option value='".$row[ 'id_marca' ]."'>".$row[ 'nombre_marca' ] ." (".$row['id_marca'].")"."</option>";
+    // } 
     ?>
     </select>
 </form> -->

@@ -1,10 +1,6 @@
 <?php 
     
-    $resultado = [
-        'error' => false,
-        'mensaje' => ''
-      ];
-    try {
+      // VARIABLES 
         $connect_sv = include '../../conexiones/sv_local_connect.php';
         $dsn = 'mysql:host=' . $connect_sv['db']['host'] . ';dbname=' . $connect_sv['db']['name'];
         $conexion = new PDO($dsn, $connect_sv['db']['user'], $connect_sv['db']['pass'], $connect_sv['db']['options']);
@@ -14,29 +10,19 @@
         $sentencia = $conexion->prepare($sql);
         $sentencia->execute();
         $equipo = $sentencia->fetch(PDO::FETCH_ASSOC);
-        print_r($equipo);
-        if (!$equipo) {
-          echo "Error";
-          $resultado['error'] = true;
-          $resultado['mensaje'] = 'No se ha encontrado el equipo';
-        }
-      
-      } catch(PDOException $error) {
-        $resultado['error'] = true;
-        $resultado['mensaje'] = $error->getMessage();
-      }
+
       include('../../pantallas/editar_registro.php');
       if(isset($_POST['submit_registro'])){
         try{
             $equipo = [
               "id_equipo" => $_GET['id'],
               "id_tipo_equipo" => $_POST['tipo_equipo'],
+              "id_recinto" => $_POST['recinto'],
               "id_marca" => $_POST['marca'],
               "id_modelo" => $_POST['modelo'],
-              "id_recinto" => $_POST['recinto'],
               "id_servicio" => $_POST['servicio'],
               "recepciona" => $_POST['recepciona'],
-              "entrega" => $_POST['entrega'],
+              "entrega" => $_POST['entrega']
             ];
             $updateSQL = "UPDATE equipo SET
               id_tipo_equipo = id_tipo_equipo,
@@ -49,18 +35,17 @@
               WHERE id_equipo = $id";
            
       $consulta = $conexion->prepare($updateSQL);
+      var_dump($sql);
+      echo '</br>';
+      var_dump($updateSQL);
+      echo '</br>';
+      var_dump($consulta);
+      echo '</br>';
+      var_dump($conexion);
+
       $consulta->execute($equipo);
-      // if(){
-      //   echo '<div class=" container alert alert-success d-flex alert-dismissible fade show align-items-center" role="alert">
-      //               Cambios guardados exitosamente.
-      //               <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      //             </div>';
-      // }            
         }catch(PDOException $error){
-                echo '<div class=" container alert alert-danger d-flex alert-dismissible fade show align-items-center" role="alert">
-                    <strong>Ha ocurrido un error inesperado. </strong> Verifique los campos y vuelva a intentarlo.
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                  </div>';
+                echo 'error';
         }
     }
 
