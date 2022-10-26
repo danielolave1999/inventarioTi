@@ -11,13 +11,14 @@
                 include('../../consultas/consultaRegistro.php');
             ?>
             <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-            <input type="text" id="serie" class="form-control" id="serie_equipo" name="serie_equipo" value="" placeholder="Edite la serie del equipo" disabled>
-            <?php include('optionsEditar/serieOption.php');?>  
-
+            <input type="text" list="series" class="form-control" id="serie_equipo" name="serie_equipo" value=" <?php echo $equipo['id_serie_equipo']?>" placeholder="Edite la serie del equipo" disabled>
         </div> 
         <div class="form-group mb-4"> 
             <label for="marca" class="control-label"><strong>Marca</strong></label>
-            <?php include('optionsEditar/marcaOption.php');?>  
+            <?php 
+            include('optionsEditar/marcaOption.php');
+            ?>  
+            
         </div>    
         <div class="form-group mb-4"> 
             <label for="modelo" class="control-label"><strong>Modelo</strong></label>

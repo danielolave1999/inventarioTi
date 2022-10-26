@@ -1,7 +1,7 @@
 $(document).ready(function () {
     // Setup - add a text input to each footer cell
     $('#dataTable thead tr')
-        .clone(true)
+        // .clone(true)
         .addClass('filters')
         .appendTo('#dataTable thead');
     var table = $('#dataTable').DataTable({
@@ -23,12 +23,15 @@ $(document).ready(function () {
                     }
                 },
                 {
-                    extend: 'pdfHtml5',
+                    extend: 'pdf',
                     text: '<i class="fas fa-file-pdf"></i>',
                     titleAttr: 'Exportar a PDF',
                     className: 'btn btn-danger',
+                    filename: 'registro_inventario',
                     exportOptions: {
-                        columns: [ 0,1,2,3,4,5,6,7,8,9]
+                        modifier: {
+                            columns: [ 0,1,2,3,4,5,6,7,8,9]
+                        }
                     }
                 },
                 {
@@ -39,17 +42,39 @@ $(document).ready(function () {
                     exportOptions: {
                         columns: [ 0,1,2,3,4,5,6,7,8,9]
                     }
-                }
+                },
+            ],
+            columnDefs: [
+                { targets: [0, 1,2,3,4,5,6,7,8,9,10], visible: true},
+                { targets: 0, visible: false }
             ],
         
         orderCellsTop: true,
         fixedHeader: true,
         initComplete: function () {
             var api = this.api();
+
+            this.api().columns([0, 1]).every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
  
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+ 
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } ) 
+            }),
             // For each column
             api
-                .columns([0,1,2])
+                .columns([1,2,3])
                 .eq(0)
                 .each(function (colIdx) {
                     // Set the header cell to contain the input element
@@ -58,7 +83,7 @@ $(document).ready(function () {
                     );
                     var title = $(cell).text();
                     if ($(api.column(colIdx).header()).index() >= 0 && $(api.column(colIdx).header()).index() <= 3) {
-                        $(cell).html('<input type="text" placeholder="' + 'Buscar ' + title + '"/>');
+                        $(cell).html('<input type="text" style="::placeholder { color: black; opacity: 1px; }" placeholder="' + title + '"/>');
                    }
  
                     // On every keypress in this input

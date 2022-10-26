@@ -1,7 +1,6 @@
 $(document).ready(function () {
     // Setup - add a text input to each footer cell
     $('#dataTable thead tr')
-        .clone(true)
         .addClass('filters')
         .appendTo('#dataTable thead');
  

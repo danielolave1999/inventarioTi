@@ -1,4 +1,10 @@
 table th {
   background-color: #0275d8;
   color: white;
+  border: none;
+}
+
+::placeholder {
+  color: black;
+  opacity: 1; 
 }

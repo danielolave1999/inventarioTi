@@ -1,3 +1,6 @@
+<?php 
+// include('../cerrarSesion/destruirSesion.php');
+ ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,8 +13,13 @@
     <!-- <--Fonts Icon-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/styleNavHome.css">
+
 </head>
 <body>
+        <?php 
+        // include('../../templates/nav/navHome.php');
+         ?>
     <!-- CONTENEDOR  -->
     <div class="container grid p-4">
         <div class="row justify-content-center">

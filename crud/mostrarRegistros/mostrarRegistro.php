@@ -4,6 +4,7 @@
     $result = mysqli_query( $conexion, $consulta);
     while($row = mysqli_fetch_array($result)) { ?>
         <tr>
+            <td style="background-color: #e5e8e8;" > <?php echo $row[ 'id_equipo' ]; ?> </td>
             <td> <?php echo $row[ 'serie_equipo' ]; ?> </td>
             <td> <?php echo $row[ 'orden_compra' ]; ?> </td>
             <td> <?php echo $row[ 'guia_despacho' ]; ?> </td>
@@ -14,7 +15,7 @@
             <td> <?php echo $row[ 'nombre_modelo' ]; ?> </td>
             <td> <?php echo $row[ 'recepciona' ]; ?> </td>
             <td> <?php echo $row[ 'entrega' ]; ?> </td>
-            <td> 
+            <td > 
                 <!-- <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php 
                 // echo $row['id_equipo']
                 ;?>">
