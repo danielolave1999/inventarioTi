@@ -117,7 +117,7 @@
         <!-- BOTON  -->
 
         <span class="d-grid gap-2 d-md-flex"> 
-                <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit_registro" value="Guardar Cambios">
+                <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit_registro" id="guardar_editar" value="Guardar Cambios">
                     Guardar Cambios <span class="material-symbols-outlined"> save</span>
                 </button>
 
@@ -129,9 +129,11 @@
 </form>
 <?php
     }      
+    
     else
 	  echo 'No existe registro con ese id';
  
-    mysqli_close($conexion);
- 
+    // alert("Registro modificado"); 
+    // window.location='http://localhost/inventarioti/pantallas/home.php'; 
   ?> 
+</script>

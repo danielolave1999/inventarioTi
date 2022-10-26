@@ -74,15 +74,14 @@
       die(mysqli_error($conexion));
  
     if($conexion){
-        header(`location: http://localhost/inventarioti/pantallas/editar_registro.php?id=161`);
-        var_dump($id);
+        echo 'Se modificó los datos del registro';
+
         mysqli_close($conexion);
     }
     else{
-        echo 'No se modificaron los datos del artículo';
+        echo 'No se modificó los datos del registro';
     } 
  
-    
   ?>  
 </body>
 </html>

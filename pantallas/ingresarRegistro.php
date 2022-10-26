@@ -1,7 +1,4 @@
-<?php include('../cerrarSesion/destruirSesion.php'); 
-
-
-?>
+<?php include('../cerrarSesion/destruirSesion.php'); ?>
 <!doctype html>
 <html lang="es">
   <head>
@@ -41,7 +38,7 @@
                 include('../includes/contadorFilas.php');
             ?>
         <!-- Modal -->
-            <div class="modal fade modal-xl" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <!-- <div class="modal fade modal-xl" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -49,7 +46,6 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <?php include('../formularios/form_editar_registro.php') ?>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -57,7 +53,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <form id="form" name="form" method="POST"  action="index.php">
                 marca
                 <select name="buscar_marca" id="buscar_marca">
