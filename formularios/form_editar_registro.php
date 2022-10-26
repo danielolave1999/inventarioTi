@@ -1,5 +1,5 @@
-<form class="d-grid gap-2" method="post">
 
+<form class="d-grid gap-2" method="post" action="/../inventarioti/crud/editarRegistros/editar_registro.php">
 <!-- CAMPO DEL ID  -->
 <h4 class="d-flex justify-content-start mt-2"><strong>Editar una registro</strong></h4>
 
@@ -11,7 +11,7 @@
                 include('../../consultas/consultaRegistro.php');
             ?>
             <label for="serie_equipo" class="control-label"><strong>Serie de Equipo</strong></label>
-            <input type="text" list="series" class="form-control" id="serie_equipo" name="serie_equipo" value=" <?php echo $equipo['id_serie_equipo']?>" placeholder="Edite la serie del equipo" disabled>
+            <input type="text" list="series" class="form-control" id="serie_equipo" name="serie_equipo" value=" <?php echo $equipo->id_serie_equipo; ?>" placeholder="Edite la serie del equipo" disabled>
         </div> 
         <div class="form-group mb-4"> 
             <label for="marca" class="control-label"><strong>Marca</strong></label>
