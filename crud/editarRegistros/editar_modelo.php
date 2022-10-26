@@ -14,7 +14,6 @@
         $sentencia = $conexion->prepare($updateSQL);
         $sentencia->execute();
         $modelo = $sentencia->fetch(PDO::FETCH_ASSOC);
-        var_dump($updateSQL);
         if (!$modelo) {
           echo "Error";
           $resultado['error'] = true;

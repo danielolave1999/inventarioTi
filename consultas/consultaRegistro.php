@@ -1,6 +1,6 @@
 <?php 
 $consulta = "SELECT 	 
-            id_equipo,
+            id,
             orden_serie.serie_equipo,
             orden_serie.orden_compra,
             orden_serie.guia_despacho,

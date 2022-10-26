@@ -1,113 +1,88 @@
- 
-  <?php  
-    // VARIABLES 
-    //   include('../../conexiones/conexionRim.php');
+<?php 
+    
+// if(
+//     !isset($_POST["tipo_equipo"]) ||
+//     !isset($_POST["recinto"]) ||
+//     !isset($_POST["marca"]) ||
+//     !isset($_POST["modelo"]) ||
+//     !isset($_POST["servicio"]) ||
+//     !isset($_POST["recepciona"]) ||
+//     !isset($_POST["entrega"]) ||
+//     !isset($_POST["id"]) 
+// )exit();
 
+// $connect_sv = include '../../conexiones/sv_local_connect.php';
+// $dsn = 'mysql:host=' . $connect_sv['db']['host'] . ';dbname=' . $connect_sv['db']['name'];
+// $conexion = new PDO($dsn, $connect_sv['db']['user'], $connect_sv['db']['pass'], $connect_sv['db']['options']);
 
-    //   include('../../pantallas/editar_registro.php');
+// $equipo = array(
+//     $id => $_POST["id"],
+//     $tipo_equipo => $_POST["tipo_equipo"],
+//     $recinto => $_POST["recinto"],
+//     $marca => $_POST["marca"],
+//     $modelo => $_POST["modelo"],
+//     $servicio => $_POST["servicio"],
+//     $recepciona => $_POST["recepciona"],
+//     $entrega => $_POST["entrega"]
+// );
+// // include('../../pantallas/editar_registro.php');
 
+// // $sentencia = $conexion->prepare("SELECT * FROM equipo where id_equipo = ?");
+// // $sentencia->execute([$id]);
+// // $equipo = $sentencia->fetch(PDO::FETCH_OBJ);
 
+// $sentencia = $conexion->prepare("UPDATE equipo SET 
+//                             id_tipo_equipo  = ?, 
+//                             id_marca = ?, 
+//                             id_modelo = ?, 
+//                             id_recinto  = ?, 
+//                             id_servicio  = ?, 
+//                             recepciona  = ?, 
+//                             entrega  = ? WHERE id_equipo  = ?;");
 
-    //   if(isset($_POST['submit_registro'])){
-       
-       
-    //     try{
-            
-    //         $id = $_GET['id'];
+// $resultado = $sentencia->execute([$id_tipo_equipo, 
+//                                 $id_marca, 
+//                                 $id_modelo, 
+//                                 $id_recinto, 
+//                                 $id_servicio, 
+//                                 $recepciona, 
+//                                 $entrega,
+//                                 $id]); 
 
-    //         $sql = "SELECT * FROM m_rim.equipo where id_equipo = '$id'";
-    //         $resultado = mysqli_query($conexion,$sql);
-
-    //         $equipo = [
-    //           "id_equipo" => $_GET['id'],
-    //           "id_tipo_equipo" => $_POST['tipo_equipo'],
-    //           "id_recinto" => $_POST['recinto'],
-    //           "id_marca" => $_POST['marca'],
-    //           "id_modelo" => $_POST['modelo'],
-    //           "id_servicio" => $_POST['servicio'],
-    //           "recepciona" => $_POST['recepciona'],
-    //           "entrega" => $_POST['entrega']
-    //         ];
-    //         $updateSQL = "UPDATE equipo SET
-    //           id_tipo_equipo = id_tipo_equipo,
-    //           id_marca = id_marca,
-    //           id_modelo = id_modelo,
-    //           id_recinto = id_recinto,
-    //           id_servicio = id_servicio,
-    //           recepciona = recepciona,
-    //           entrega = entrega
-    //           WHERE id_equipo = $id";
-
-    //         $resultado = mysqli_query($conexion,$updateSQL);
-    //        if ($resultado) {
-    //         echo "<script>
-    //         alert('Datos actualizados');
-    //         </script>";
-    //       } else {
-    //         echo "<script>
-    //         alert('Datos no actualizados');
-    //         </script>";
-    //        }
-           
-
-    //     }catch(PDOException $error){
-    //             echo 'error';
-    //     }
-    // }
-    ?>
-    <?php 
-    // VARIABLES 
-      $connect_sv = include '../../conexiones/sv_local_connect.php';
-      $dsn = 'mysql:host=' . $connect_sv['db']['host'] . ';dbname=' . $connect_sv['db']['name'];
-      $conexion = new PDO($dsn, $connect_sv['db']['user'], $connect_sv['db']['pass'], $connect_sv['db']['options']);
-  
-      $id = $_GET['id'];
-      $sql = "SELECT * FROM m_rim.equipo where id_equipo = '$id'";
-      $sentencia = $conexion->prepare($sql);
-      $sentencia->execute();
-      $equipo = $sentencia->fetch(PDO::FETCH_ASSOC);
-      include('../../pantallas/editar_registro.php');
-
-    if(isset($_POST['submit_registro'])){
-      try{
-          $equipo = [
-            "id_equipo" => $_GET['id'],
-            // "id_serie_equipo" => $_GET['serie_equipo'],
-            "id_tipo_equipo" => $_POST['tipo_equipo'],
-            "id_recinto" => $_POST['recinto'],
-            "id_marca" => $_POST['marca'],
-            "id_modelo" => $_POST['modelo'],
-            "id_servicio" => $_POST['servicio'],
-            "recepciona" => $_POST['recepciona'],
-            "entrega" => $_POST['entrega']
-          ];
-          $updateSQL = "UPDATE equipo SET
-            id_equipo = id_equipo,
-            id_tipo_equipo = id_tipo_equipo,
-            id_marca = id_marca,
-            id_modelo = id_modelo,
-            id_recinto = id_recinto,
-            id_servicio = id_servicio,
-            recepciona = recepciona,
-            entrega = entrega
-            WHERE id_equipo = ?";
-         
-    $consulta = $conexion->prepare($updateSQL);
-    var_dump($consulta);
-    echo '<br>';
-    $consulta->execute([$equipo['id_equipo']]);
-    var_dump($consulta);
-                   
-    $consulta = $sentencia->fetch(PDO::FETCH_OBJ);
-    if ($consulta) {
-      echo "<script>alert('Registro modificado');</script>";
-    }else {
-      echo "<script>alert('Registro NO modificado');</script>";
-    }
-  }catch(PDOException $error){
-    echo 'error';
-  }
-}
-
-
+// if($resultado === TRUE) echo "Cambios guardados";
+// else echo "No se pudo actualizar. ";         
 ?>
+<!doctype html>
+<html>
+<head>
+  <title>Modificación de registro.</title>
+</head>  
+<body>
+ 
+  <?php
+    include('../../conexiones/conexionRim.php');
+    $id = $_REQUEST['id'];
+    mysqli_query($conexion,"UPDATE equipo SET
+                            id_marca=$_REQUEST[marca],
+                            id_modelo=$_REQUEST[modelo],
+                            id_tipo_equipo =$_REQUEST[tipo_equipo],
+                            id_recinto=$_REQUEST[recinto],
+                            id_servicio=$_REQUEST[servicio],
+                            recepciona='$_REQUEST[recepciona]',
+                            entrega='$_REQUEST[entrega]'
+                            where id=$_REQUEST[id]") or
+      die(mysqli_error($conexion));
+ 
+    if($conexion){
+        header(`location: http://localhost/inventarioti/pantallas/editar_registro.php?id=161`);
+        var_dump($id);
+        mysqli_close($conexion);
+    }
+    else{
+        echo 'No se modificaron los datos del artículo';
+    } 
+ 
+    
+  ?>  
+</body>
+</html>

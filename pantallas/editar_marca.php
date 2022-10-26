@@ -23,6 +23,7 @@
                     <?php
                         include('../../formularios/form_editar_marca.php');
                     ?>
+                  
                 </div>
             </div>
         </div>

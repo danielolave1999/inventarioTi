@@ -1,4 +1,7 @@
-<?php include('../cerrarSesion/destruirSesion.php'); ?>
+<?php include('../cerrarSesion/destruirSesion.php'); 
+
+
+?>
 <!doctype html>
 <html lang="es">
   <head>

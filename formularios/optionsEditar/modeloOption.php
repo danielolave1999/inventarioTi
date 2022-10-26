@@ -1,7 +1,6 @@
 <?php 
     
     $consulta = "SELECT * FROM modelos";
-    include('../../conexiones/conexionRim.php');
     $result = mysqli_query( $conexion, $consulta );
     echo "<select class='form-control' name='modelo' id='modelos'>";
     echo "<option value='".$equipo['id_modelo']."'>Elija un modelo: </option> ";
