@@ -4,7 +4,8 @@ $(document).ready(function () {
         // .clone(true)
         .addClass('filters')
         .appendTo('#dataTable thead');
-    var table = $('#dataTable').DataTable({
+        
+    $('#dataTable').DataTable({
             language: {
                 url: 'https://raw.githubusercontent.com/DataTables/Plugins/master/i18n/es-ES.json'
             },
@@ -19,7 +20,7 @@ $(document).ready(function () {
                     filename: 'registro_inventario',
                     autoFilter: true,
                     exportOptions: {
-                        columns: [ 0,1,2,3,4,5,6,7,8,9]
+                        columns: [ 1,2,3,4,5,6,7,8,9,10]
                     }
                 },
                 {
@@ -29,10 +30,9 @@ $(document).ready(function () {
                     className: 'btn btn-danger',
                     filename: 'registro_inventario',
                     exportOptions: {
-                        modifier: {
-                            columns: [ 0,1,2,3,4,5,6,7,8,9]
-                        }
-                    }
+                            columns : [ 1,2,3,4,5,6,7,8,9,10]
+                    },
+                    pageSize: 'LEGAL',
                 },
                 {
                     extend: 'print',
@@ -40,15 +40,10 @@ $(document).ready(function () {
                     titleAttr: 'Imprimir',
                     className: 'btn btn-primary',
                     exportOptions: {
-                        columns: [ 0,1,2,3,4,5,6,7,8,9]
+                        columns: [ 1,2,3,4,5,6,7,8,9,10 ]
                     }
                 },
             ],
-            columnDefs: [
-                { targets: [0, 1,2,3,4,5,6,7,8,9,10], visible: true},
-                { targets: 0, visible: false }
-            ],
-        
         orderCellsTop: true,
         fixedHeader: true,
         initComplete: function () {
@@ -92,32 +87,6 @@ $(document).ready(function () {
                         $('.filters th').eq($(api.column(colIdx).header()).index())
                     )
                         .off('keyup change')
-                        .on('change', function (e) {
-                            // Get the search value
-                            $(this).attr('title', $(this).val());
-                            var regexr = '({search})'; //$(this).parents('th').find('select').val();
- 
-                            var cursorPosition = this.selectionStart;
-                            // Search the column for that value
-                            api
-                                .column(colIdx)
-                                .search(
-                                    this.value != ''
-                                        ? regexr.replace('{search}', '(((' + this.value + ')))')
-                                        : '',
-                                    this.value != '',
-                                    this.value == ''
-                                )
-                                .draw();
-                        })
-                        .on('keyup', function (e) {
-                            e.stopPropagation();
- 
-                            $(this).trigger('change');
-                            $(this)
-                                .focus()[0]
-                                .setSelectionRange(cursorPosition, cursorPosition);
-                        });
                 });
         },
     });

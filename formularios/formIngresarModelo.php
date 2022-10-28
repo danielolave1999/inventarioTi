@@ -9,7 +9,7 @@
             <input id="modelo" type="text" name="modelo" class="form-control" placeholder="Ingrese el modelo" autofocus required>
         </div>
         <a class="btn btn-primary" href="../pantallas/home.php">Volver al Inicio</a>
-        <button class="btn btn-primary" type="submit" name="guardar_modelo" value="Guardar modelo">Guardar modelo</button>
+        <button class="btn btn-success" type="submit" name="guardar_modelo" value="Guardar modelo">Guardar </button>
     </div>
 
 </form>

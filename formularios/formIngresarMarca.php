@@ -8,7 +8,7 @@
             <input id="marca" type="text" name="marca" class="form-control" placeholder="Ingrese la marca" autofocus required>
         </div>
         <a class="btn btn-primary" href="../pantallas/home.php">Volver al Inicio</a>
-        <button class="btn btn-primary" type="submit" name="guardar_marca" value="Guardar modelo">Guardar marca</button>
+        <button class="btn btn-success" type="submit" name="guardar_marca" value="Guardar modelo">Guardar </button>
     </div>
 
 </form>

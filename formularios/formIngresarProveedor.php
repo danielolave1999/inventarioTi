@@ -8,7 +8,7 @@
             <input id="proveedor" type="text" name="proveedor" class="form-control" placeholder="Ingrese el proveedor" autofocus required>
         </div>
         <a class="btn btn-primary" href="../pantallas/home.php">Volver al Inicio</a>
-        <button class="btn btn-primary" type="submit" name="guardar_proveedor" value="Guardar proveedor">Guardar proveedor</button>
+        <button class="btn btn-success" type="submit" name="guardar_proveedor" value="Guardar proveedor">Guardar </button>
     </div>
 
 </form>

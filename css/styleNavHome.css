@@ -146,3 +146,10 @@ ul, ol{
     color: aliceblue;
     
 }
+#logoHpm{
+    position: absolute;
+    height: 70px;
+    padding-top: 5px;
+    margin-left: 300px;
+    align-content: center;
+}

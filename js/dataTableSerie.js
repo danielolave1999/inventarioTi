@@ -4,7 +4,13 @@ $(document).ready(function () {
         .addClass('filters')
         .appendTo('#dataTable thead');
  
-    var table = $('#dataTable').DataTable({
+    $('#dataTable').DataTable({
+        columnDefs: [{
+            targets: undefined,
+            searchBuilder: {
+                defaultCondition: '!='
+            }
+        }],
             language: {
                 url: 'https://raw.githubusercontent.com/DataTables/Plugins/master/i18n/es-ES.json'
             },
@@ -49,7 +55,7 @@ $(document).ready(function () {
  
             // For each column
             api
-                .columns([0,1,2])
+                .columns([1,2,3])
                 .eq(0)
                 .each(function (colIdx) {
                     // Set the header cell to contain the input element

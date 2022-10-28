@@ -13,7 +13,7 @@
     <!-- BOTON  -->
 
     <span class="d-grid gap-2 d-md-flex"> 
-            <button type="submit" class="btn btn-primary d-flex align-items-center" name="submit" value="Guardar Cambios">
+            <button type="submit" class="btn btn-success d-flex align-items-center" name="submit" value="Guardar Cambios">
                 Guardar Cambios <span class="material-symbols-outlined"> save</span>
             </button>
         <a class="btn btn-primary d-flex align-items-center float-sm-end" href="../../pantallas/ingresarModelo.php">

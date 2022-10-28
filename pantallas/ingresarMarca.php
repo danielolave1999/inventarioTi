@@ -12,6 +12,11 @@
     <title>Ingresar Marca</title>
 </head>
 <body>
+<?php 
+        include('../templates/nav/navIngresar.php');
+    ?>
+    <br><br><br><br>
+
     <div class="container text-center">
         <div class="row">
             <?php include('../formularios/formIngresarMarca.php'); ?>

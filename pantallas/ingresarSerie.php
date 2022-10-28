@@ -34,13 +34,14 @@
             </div>
         </div>
             <div class=" col-md-12 mt-5  ">
-                <table  id="dataTable" class="table-responsive" >
+                <table  id="dataTable" class="table  table-responsive mt-5" >
                     <thead >
                         <tr >
+                            <th style="background-color: crimson;">#</th>
                             <th>Serie</th>
                             <th>Orden de Compra</th>
                             <th>Guia despacho</th>
-                            <th></th>
+                            <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider">

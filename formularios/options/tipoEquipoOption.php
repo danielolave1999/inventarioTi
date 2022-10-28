@@ -6,7 +6,7 @@
     echo "<select class='form-control' name='tipo_equipo' id='tipo_equipo'>";
     echo "<option value=''>Seleccione el tipo:</option> ";
     while($row = mysqli_fetch_array($result)) {
-        echo "<option value='".$row[ 'id_tipo_equipo' ]."'>".$row[ 'nombre_tipo' ] ." (".$row['id_tipo_equipo'].")"."</option>";
+        echo "<option value='".$row[ 'id_tipo_equipo' ]."'>".$row[ 'nombre_tipo' ] ." "."</option>";
     } 
     echo "</select>"
    

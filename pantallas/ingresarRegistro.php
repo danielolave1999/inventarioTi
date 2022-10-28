@@ -7,17 +7,39 @@
     <title> Sistema de inventario</title>
     <!-- BOOTSTRAP 5 --> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
     <!-- GOOGLE ICONS -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <!-- CDN DataTable CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.css">
+    <!-- FONTS AWESOME  -->
     <script src="https://kit.fontawesome.com/d59f14aa6e.js" crossorigin="anonymous"></script>
    <!-- JQUERY   -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
     <link rel="stylesheet" href="../css/styleNavHome.css">
     <link rel="stylesheet" href="../css/styleTabla.css">
-  </head>
-  <body>
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
+    <!-- <script src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script> -->
+    <!-- <link href="https://cdn.datatables.net/1.10.15/css/jquery.dataTables.min.css" rel="stylesheet"> -->
+    <!-- CDN SELECCIONAR DATA TABLES  -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/1.4.0/css/select.dataTables.min.css"/>
+    <script type="text/javascript" src="https://cdn.datatables.net/select/1.4.0/js/dataTables.select.min.js"></script>
+    <!-- BUTTONS PDF HTML EXCEL  -->
+    <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
+    <script src="../DataTables/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+    <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
+    <!-- DATA TABLE  -->
+    <script src="../DataTables/DataTables-1.12.1/js/dataTables.bootstrap5.min.js"></script>
+    <script src="../js/dataTable.js"></script>
+    <script type="text/javascript" charset="utf8" src="../DataTables/datatables.js"></script>
+
+    
+    </head>
+    <body>
     <div>
         <?php 
         include('../templates/nav/navHome.php');
@@ -38,47 +60,23 @@
                 include('../includes/contadorFilas.php');
             ?>
         <!-- Modal -->
-            <!-- <div class="modal fade modal-xl" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Editar una registro</h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary">Understood</button>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-            <form id="form" name="form" method="POST"  action="index.php">
+        P1
+            
                 marca
-                <select name="buscar_marca" id="buscar_marca">
+                <select class="mb-4" name="buscar_marca" id="buscar_marca">
                     <?php 
                     $consulta = "SELECT * FROM marcas";
                     include('../conexiones/conexionRim.php');
                     $result = mysqli_query( $conexion, $consulta );
-
-                    if (!isset($_POST['buscar_marca'])){$_POST['buscar_marca'] = '';}
-                    
-                    if($_POST['buscar_marca'] != ''){ ?>
-                        
-                    <option value="<?php echo $_POST['buscar_marca']; ?>"> <?php echo $_POST['buscar_marca'] ?> </option>
-                    <?php
-                } 
-                    echo "<option value=''>Elija una marca: </option> ";
+                    echo "<option value='0'>Elija una marca: </option> ";
                     while($row = mysqli_fetch_array($result)) {
                     echo "<option value='".$row[ 'id_marca' ]."'>".$row[ 'nombre_marca' ] ." (".$row['id_marca'].")"."</option>";
                 } 
                 ?>
                 </select>
-            </form>
-            <table id="dataTable" class=" table-responsive" >
+            <table id="dataTable" class="table  table-responsive mt-5" >
                 <thead >
-                    <tr >
+                    <tr  >
                         <th style="background-color: crimson;">#</th>
                         <th>Serie Equipo</th>
                         <th>Orden Compra</th>
@@ -88,6 +86,7 @@
                         <th>Servicio</th>
                         <th>Marca</th>
                         <th>Modelo</th>
+                        <th>Fecha registro</th>
                         <th>Recepciona</th>
                         <th>Entrega</th>
                         <th >Acciones</th>
@@ -98,6 +97,7 @@
                 </tbody>
             </table>
         </div>
+        
     <!-- <script type="text/javascript"> 
          document.getElementById("btn_editar").addEventListener("click", (e)=>{
             e.preventDefault()
@@ -136,20 +136,3 @@
             })
          })   
     </script> -->
-    <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
-    <script src="../DataTables/JSZip-2.5.0/jszip.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
-    <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
-    <!-- JQUERY -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>     .
-    <!-- DATA TABLE  -->
-    <script src="../DataTables/datatables.min.js"></script>
-    <script src="../DataTables/DataTables-1.12.1/js/dataTables.bootstrap5.min.js"></script>
-    <script src="../js/dataTable.js"></script>
-    </body>
-    <script type="text/javascript" charset="utf8" src="../DataTables/datatables.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" integrity="sha384-IDwe1+LCz02ROU9k972gdyvl+AESN10+x7tBKgc9I5HFtuNz0wWnPclzo6p9vxnk" crossorigin="anonymous"></script>
-</html>

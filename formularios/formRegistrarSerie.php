@@ -23,8 +23,8 @@
     </div>                                             
     <!-- BOTON  -->
     <span class="d-grid gap-2 d-md-flex"> 
-            <button type="submit" class="btn btn-primary d-flex align-items-center" name="oc_serie_btn" value="Guardar Cambios">
-                Guardar Cambios <span class="material-symbols-outlined"> save</span>
+            <button type="submit" class="btn btn-success d-flex align-items-center" name="oc_serie_btn" value="Guardar Cambios">
+                Guardar <span class="material-symbols-outlined"> save</span>
             </button>
     </span>     
 </form>

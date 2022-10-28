@@ -13,7 +13,7 @@
             $servicio = $_POST['servicio'];
             $recepciona = $_POST['recepciona'];
             $entrega = $_POST['entrega'];
-
+            var_dump( $serie_equipo = $_POST['serie_equipo'],$tipo_equipo = $_POST['tipo_equipo'],$marca = $_POST['marca']);
             // INSERT A TABLA EQUIPO 
             $consulta = "INSERT INTO m_rim.equipo ( id_serie_equipo, id_tipo_equipo, id_marca, id_modelo, id_recinto, id_servicio, recepciona, entrega) 
                     VALUES ( '$serie_equipo', '$tipo_equipo', '$marca', '$modelo',  '$recinto',  '$servicio',  '$recepciona', '$entrega')";
@@ -26,13 +26,20 @@
                 if ($resultado) {
                     header('location: ../../pantallas/Home.php');
                 exit;
-                }
+                }else { echo 
+                    "<script>
+                        alert('Error en el registro. Compruebe que haya ingresado todos los campos del formulario. La serie no puede tener más de un registro');
+                        window.location= '../../pantallas/Home.php'
+                     </script>";
+                    
+                    }
             } catch (\Throwable $th) {
                     echo 
                     "<script>
                         alert('Error en el registro. Compruebe que haya ingresado todos los campos del formulario. La serie no puede tener más de un registro');
                         window.location= '../../pantallas/Home.php'
                      </script>";
+                     $th;
                 }
                 } catch (PDOException $e) {
                     echo $consulta . "<br>" . $e->getMessage();
