@@ -20,5 +20,5 @@ table th {
   font-weight: bold;
 }
 input.form-control:nth-child(1){
-  background-color: rgba(238, 238, 238, 0.986);
+  background-color: #379af179;
 }

@@ -21,7 +21,7 @@ $equipos = $sentencia->fetchAll(PDO::FETCH_OBJ);
             <td> <?php echo $equipo->fecha_registro?> </td>
             <td style="background:#F4F4F4;"> <?php echo $equipo->recepciona ?> </td>
             <td> <?php echo $equipo->entrega?> </td>
-            <td> 
+            <td style="background-color: #ffdfd4;"> 
                 <!-- <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php 
                 // echo $row['id_equipo']
                 ;?>">

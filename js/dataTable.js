@@ -7,7 +7,8 @@ $(document).ready(function () {
         
     $('#dataTable').DataTable({
             language: {
-                url: 'https://raw.githubusercontent.com/DataTables/Plugins/master/i18n/es-ES.json'
+                url: 'https://raw.githubusercontent.com/DataTables/Plugins/master/i18n/es-ES.json',
+                "search": "Filtrar por: Serie / OC / Guía",
             },
             responsive: "true",
             dom: 'Bfrtilp',
@@ -47,47 +48,20 @@ $(document).ready(function () {
         orderCellsTop: true,
         fixedHeader: true,
         initComplete: function () {
-            var api = this.api();
-
-            this.api().columns([0, 1]).every( function () {
-                var column = this;
-                var select = $('<select><option value=""></option></select>')
-                    .appendTo( $(column.footer()).empty() )
-                    .on( 'change', function () {
-                        var val = $.fn.dataTable.util.escapeRegex(
-                            $(this).val()
-                        );
- 
-                        column
-                            .search( val ? '^'+val+'$' : '', true, false )
-                            .draw();
-                    } );
- 
-                column.data().unique().sort().each( function ( d, j ) {
-                    select.append( '<option value="'+d+'">'+d+'</option>' )
-                } ) 
-            }),
-            // For each column
-            api
-                .columns([1,2,3])
-                .eq(0)
-                .each(function (colIdx) {
-                    // Set the header cell to contain the input element
-                    var cell = $('.filters th').eq(
-                        $(api.column(colIdx).header()).index()
-                    );
-                    var title = $(cell).text();
-                    if ($(api.column(colIdx).header()).index() >= 0 && $(api.column(colIdx).header()).index() <= 3) {
-                        $(cell).html('<input type="text" style="::placeholder { color: black; opacity: 1px; }" placeholder="' + title + '"/>');
-                   }
- 
-                    // On every keypress in this input
-                    $(
-                        'input',
-                        $('.filters th').eq($(api.column(colIdx).header()).index())
-                    )
-                        .off('keyup change')
+            this.api().columns([4,5,6,7,8]).every(function(i){
+                var column = this,
+                select = $('<select class="form-select size="1" form-select-sm" aria-label=".form-select-sm" style="width:200px"><option value=""></option></select>')
+                .appendTo( $('#search'+i))
+                .on( 'change', function(){
+                  var val = $.fn.dataTable.util.escapeRegex($(this).val());
+                  column.search( val ? '^'+val+'$' : '', true, false ).draw();
                 });
+                column.data().unique().sort().each( function ( d, j ) {
+                 select.append('<option value="'+d+'">'+d+'</option>');
+                });
+               });
+            // For each column
+           
         },
     });
 });

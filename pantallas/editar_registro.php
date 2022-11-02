@@ -28,7 +28,6 @@
                 <div class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
-                        var_dump($_REQUEST['id']);
                         include('../formularios/form_editar_registro.php');
                     ?>
                 </div>
