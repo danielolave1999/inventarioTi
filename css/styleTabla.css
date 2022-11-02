@@ -20,5 +20,8 @@ table th {
   font-weight: bold;
 }
 input.form-control:nth-child(1){
-  background-color: #379af179;
+  background-color: #bee1ff;
+}
+h1{
+  background-color: #fcfcfc;
 }

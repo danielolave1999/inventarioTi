@@ -15,19 +15,16 @@
                 
                 if($conexion->connect_error){die("Error al conectar a la base de datos" .$conexion->connect_error );}
 
-                $resultado = mysqli_query($conexion, $consulta);
-                try {
-                    if ($resultado) {
+                    if ($resultado = mysqli_query($conexion, $consulta)) {
                         header('location: ../../pantallas/ingresarModelo.php');
-                    exit;
-                    }
-                } catch (\Throwable $th) {
+                    }else{
                         echo  
                         "<script>
                             alert('No se pudo agregar el registro');
                             window.location= '../../pantallas/ingresarModelo.php'
                         </script>";
                     }
+                       
                 } catch (PDOException $e) {
                     echo $consulta . "<br>" . $e->getMessage();
                     $conexion = null;

@@ -1,6 +1,6 @@
 
 
-<form id="form" class="d-grid gap-2" action="../crud/guardarRegistros/guardar_registro.php"  method="POST" enctype="multipart/form-data">
+<form  id="form" class="d-grid gap-2" action="../crud/guardarRegistros/guardar_registro.php"  method="POST" enctype="multipart/form-data">
     <!-- REGISTRO DE SERIE  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un nuevo registro</strong></h4>
     <hr class="border  border-1 opacity-50">

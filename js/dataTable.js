@@ -50,7 +50,7 @@ $(document).ready(function () {
         initComplete: function () {
             this.api().columns([4,5,6,7,8]).every(function(i){
                 var column = this,
-                select = $('<select class="form-select size="1" form-select-sm" aria-label=".form-select-sm" style="width:200px"><option value=""></option></select>')
+                select = $('<select class="form-select form-select-sm" aria-label=".form-select-sm" style="width:200px; "><option value=""></option></select>')
                 .appendTo( $('#search'+i))
                 .on( 'change', function(){
                   var val = $.fn.dataTable.util.escapeRegex($(this).val());
