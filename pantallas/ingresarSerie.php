@@ -25,13 +25,18 @@
     <div class="container mt-5">
         <div class="row">
             <div class="col-md-6">
-                <div class="card card-body border border-primary">
+                <div style="background-color: #fcfcfc;" class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
                         include('../formularios/formRegistrarSerie.php');
                     ?>
                 </div>
             </div>
+        </div>
+        <div class="container col-md-12 mt-5  ">
+            <?php 
+                include('../includes/contadorFilasSerie.php');
+            ?>
         </div>
         <div class="container col-md-8 mt-5 mb-5 border " style="border: 1px solid black; border-radius:5px; background-color: #fcfcfc;">
             <h4 class="text-center mt-3 h4"><strong>Filtrar</strong>  </h4>
@@ -51,7 +56,7 @@
                             <th>Serie</th>
                             <th>Orden de Compra</th>
                             <th>Guia despacho</th>
-                            <th>Opciones</th>
+                            <th style="background-color: crimson;">Opciones</th>
                         </tr>
                     </thead>
                     <tbody class="table-group-divider">
@@ -65,10 +70,79 @@
     <script type="text/javascript"> const borrar =()=>{ 
         if (!confirm("¿Desea borrar este campo?")) { event.preventDefault();}};
     </script>
- <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
+
+    <script>
+$(document).ready(function(){
+    $("#serie_equipo").keypress(function(event){
+        event.preventDefault;
+        if(event.which == 13){
+            if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
+                alert("Debe indicar la orden de compra o la guia de despacho")
+                return false;
+            }
+            
+            let valor =  $serie_equipo, $orden_compra, $guia_despacho;
+                
+            if($(this).val()!=''){
+                console.log("hola\n");
+                $.ajax({
+                type: 'POST', 
+                url:  'getDatos.php',
+                data: "valor=" + valor,
+                success: function(response){
+                    console.log(response)
+                }
+                });
+                $(this).val(""); 
+            }else{
+                alert("Debe indicar un valor válido")
+            }
+            
+            $(this).focus();
+            return false;
+        }
+    })
+    $(".oc_serie_btn").click(function(event){
+        event.preventDefault;
+        if(event.which == 13){
+            if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
+                alert("Debe indicar la orden de compra o la guia de despacho")
+                return false;
+            }
+            
+            var valor ={
+                prueba : 'valor del objeto'
+            }
+            if($(this).val()!=''){
+                console.log("hola\n");
+                $.ajax({
+                type: 'POST', 
+                url:  'getDatos.php',
+                data: "valor=" + valor,
+                success: function(response){
+                    console.log(response)
+                }
+                });
+                $(this).val(""); 
+            }else{
+                alert("Debe indicar un valor válido")
+            }
+            
+            $(this).focus();
+            return false;
+        }
+    })
+})
+
+    </script>
+        <!-- BUTTONS PDF HTML EXCEL  -->
+        <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
         <script src="../DataTables/JSZip-2.5.0/jszip.min.js"></script>
-        <script src="../DataTables/pdfmake-0.1.36/pdfmake.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
         <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
+
+
         <!-- JQUERY -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>     .
         <!-- DATA TABLE  -->

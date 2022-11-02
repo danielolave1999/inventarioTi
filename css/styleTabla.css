@@ -25,3 +25,19 @@ input.form-control:nth-child(1){
 h1{
   background-color: #fcfcfc;
 }
+th.sorting:nth-child(10){
+  background-color: #198754;
+ 
+}
+select.form-select:nth-child(1){
+  background-color: #bee1ff;
+
+}
+#dataTable_length > label:nth-child(1){
+  font-weight: bold;
+  margin: 10px 10px 10px 20px;
+}
+#dataTable_info{
+  font-weight: bold;
+
+}

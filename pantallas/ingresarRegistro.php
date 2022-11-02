@@ -86,7 +86,7 @@
                         <th>Fecha registro</th>
                         <th>Recepciona</th>
                         <th>Entrega</th>
-                        <th style="background-color: crimson;">Acciones</th>
+                        <th style="background-color: crimson;">Opciones</th>
                     </tr>
                 </thead>
                 <tbody class="display">

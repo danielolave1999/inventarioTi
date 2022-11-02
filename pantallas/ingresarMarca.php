@@ -16,10 +16,12 @@
         include('../templates/nav/navIngresar.php');
     ?>
     <br><br><br><br>
-
     <div class="container text-center">
         <div class="row">
             <?php include('../formularios/formIngresarMarca.php'); ?>
+        </div>
+        <div class="text-center mt-5">
+            <h5 style="color: #adadad">No puede eliminar una marca asignada a un registro </h5>
         </div>
         <div class=" col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >

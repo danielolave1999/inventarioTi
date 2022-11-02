@@ -21,6 +21,9 @@
         <div class="row">
             <?php include('../formularios/formIngresarTipo.php'); ?>
         </div>
+        <div class="text-center mt-5">
+            <h5 style="color: #adadad">No puede eliminar un tipo asignado a un registro </h5>
+        </div>
         <div class=" col-md-12 mt-5  ">
             <table  class="table table-striped table-hover" >
                 <thead >

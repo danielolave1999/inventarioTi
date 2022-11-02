@@ -18,7 +18,7 @@ $equipos = $sentencia->fetchAll(PDO::FETCH_OBJ);
             <td style="background:#F4F4F4;"> <?php echo $equipo->nombre_servicio ?> </td>
             <td id="tdMarca"> <?php echo $equipo->nombre_marca ?> </td>
             <td style="background:#F4F4F4;">  <?php echo $equipo->nombre_modelo ?> </td>
-            <td> <?php echo $equipo->fecha_registro?> </td>
+            <td  style="background:#b8daba;"> <?php echo $equipo->fecha_registro?> </td>
             <td style="background:#F4F4F4;"> <?php echo $equipo->recepciona ?> </td>
             <td> <?php echo $equipo->entrega?> </td>
             <td style="background-color: #ffdfd4;"> 

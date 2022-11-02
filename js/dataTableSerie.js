@@ -26,17 +26,21 @@ $(document).ready(function () {
                     filename: 'registro_inventario',
                     autoFilter: true,
                     exportOptions: {
-                        columns: [ 0,1,2,3,4]
+                        columns: [ 1,2,3]
                     }
                 },
                 {
-                    extend: 'pdfHtml5',
+                    extend: 'pdf',
                     text: '<i class="fas fa-file-pdf"></i>',
                     titleAttr: 'Exportar a PDF',
                     className: 'btn btn-danger',
+                    filename: 'registro_series',
+                    orientation:'landscape',
                     exportOptions: {
-                        columns: [ 0,1,2,3,4]
-                    }
+                        columns: [ 1,2,3]
+                    },
+                    pageSize: 'A4',
+
                 },
                 {
                     extend: 'print',
@@ -44,7 +48,7 @@ $(document).ready(function () {
                     titleAttr: 'Imprimir',
                     className: 'btn btn-primary',
                     exportOptions: {
-                        columns: [ 0,1,2,3,4]
+                        columns: [ 1,2,3]
                     }
                 }
             ],
