@@ -26,10 +26,10 @@ $equipos = $sentencia->fetchAll(PDO::FETCH_OBJ);
                 // echo $row['id_equipo']
                 ;?>">
                 <span class="material-symbols-outlined"> delete </span></a> -->
-                <button class="btn_editar"><a class="editbtn" id="btn_editar_1"  data-bs-toggle="modal" data-bs-target="#staticBackdrop" href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">
-                <span id="editar_icono" class="material-symbols-outlined"> edit </span></a></button>
-                <button class="btn_editar"><a class="editbtn" id="btn_editar"  href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">
-                <span id="editar_icono" class="material-symbols-outlined"> edit </span>E</a></button>
+                <!-- <button class="btn_editar"><a class="editbtn" id="btn_editar_1"  data-bs-toggle="modal" data-bs-target="#staticBackdrop" href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">
+                <span id="editar_icono" class="material-symbols-outlined"> edit </span></a></button> -->
+                <a class="editbtn text-center" id="btn_editar"  href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">
+                <span id="editar_icono" ><i class="fa-solid fa-pen-to-square fa-2x"></i></span></a>
             </td>
         </tr>
         <?php }

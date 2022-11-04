@@ -4,6 +4,9 @@
     <!-- REGISTRO DE SERIE  -->
     <h4 class="d-flex justify-content-start mt-2"><strong>Ingresar un nuevo registro</strong></h4>
     <hr class="border  border-1 opacity-50">
+    <div class="text-center ">
+            <h5 style="color: #adadad; letter-spacing:2px;">Asegúrese de completar todos los campos</h5>
+        </div>
     <div class="row ">
         <div class="col-4" style="border-right:3px whitesmoke solid;">
             <div class=" mb-4">

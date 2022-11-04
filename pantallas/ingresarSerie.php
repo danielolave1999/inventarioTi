@@ -24,7 +24,7 @@
 <!-- CONTENEDOR  -->
     <div class="container mt-5">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <div style="background-color: #fcfcfc;" class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
@@ -32,10 +32,18 @@
                     ?>
                 </div>
             </div>
+            <!-- <div class="col-md-6">
+                <div style="background-color: #fcfcfc;" class="card card-body">
+                    <!-- FORMULARIO PARA EDITAR  -->
+                    <?php
+                        // include('../formularios/formRegistrarOrden.php');
+                    ?>
+                <!--</div>
+            </div> -->
         </div>
         <div class="container col-md-12 mt-5  ">
             <?php 
-                include('../includes/contadorFilasSerie.php');
+                // include('../includes/contadorFilasSerie.php');
             ?>
         </div>
         <div class="container col-md-8 mt-5 mb-5 border " style="border: 1px solid black; border-radius:5px; background-color: #fcfcfc;">
@@ -72,68 +80,74 @@
     </script>
 
     <script>
+        //  document.getElementById("btn_serie").addEventListener("click", (e)=>{
+        //     console.log('Hola \n');
+        //     e.preventDefault;
+        //  }); 
 $(document).ready(function(){
-    $("#serie_equipo").keypress(function(event){
+    $("#serie").keypress(function(event){
         event.preventDefault;
         if(event.which == 13){
-            if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
-                alert("Debe indicar la orden de compra o la guia de despacho")
+            if($("#guia_despacho").val()==''){
+                alert("Debe indicar guía de despacho")
                 return false;
             }
-            
-            let valor =  $serie_equipo, $orden_compra, $guia_despacho;
-                
+            params = {
+                guia_despacho: $("#guia_despacho").val() || 0,
+                serie: $(this).val() || 0
+            }
             if($(this).val()!=''){
                 console.log("hola\n");
                 $.ajax({
-                type: 'POST', 
-                url:  'getDatos.php',
-                data: "valor=" + valor,
+                type: 'GET', 
+                url:  "../crud/guardarRegistros/guardar_serie.php?guia_despacho="+params.guia_despacho+"&serie="+params.serie,
+                // data: JSON.stringify(params),
                 success: function(response){
                     console.log(response)
+                },
+                error: function(data){
+                    console.log(data);
                 }
                 });
                 $(this).val(""); 
             }else{
                 alert("Debe indicar un valor válido")
             }
-            
-            $(this).focus();
-            return false;
-        }
-    })
-    $(".oc_serie_btn").click(function(event){
-        event.preventDefault;
-        if(event.which == 13){
-            if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
-                alert("Debe indicar la orden de compra o la guia de despacho")
-                return false;
-            }
-            
-            var valor ={
-                prueba : 'valor del objeto'
-            }
-            if($(this).val()!=''){
-                console.log("hola\n");
-                $.ajax({
-                type: 'POST', 
-                url:  'getDatos.php',
-                data: "valor=" + valor,
-                success: function(response){
-                    console.log(response)
-                }
-                });
-                $(this).val(""); 
-            }else{
-                alert("Debe indicar un valor válido")
-            }
-            
             $(this).focus();
             return false;
         }
     })
 })
-
+    // $("#btn_serie").click(function(event){
+    // console.log('Hola \n');
+    // e.preventDefault;
+    // // if(event.which == 13){
+    //     if($("#orden_compra").val()=='' && $("#guia_despacho").val()==''){
+    //         alert("Debe indicar la orden de compra o la guia de despacho");
+    //         return false;
+    //     }
+    //         // }
+    //         // var valor ={
+    //         //     prueba : 'valor del objeto'
+    //         // }
+    //         // if($(this).val()!=''){
+    //         //     console.log("hola\n");
+    //         //     $.ajax({
+    //         //     type: 'POST', 
+    //         //     url:  '../getDatos.php',
+    //         //     data: "valor=" + valor,
+    //         //     success: function(response){
+    //         //         console.log(response)
+    //         //     }
+    //         //     });
+    //         //     $(this).val(""); 
+    //         // }else{
+    //         //     alert("Debe indicar un valor válido")
+    //         // }
+    //         // $(this).focus();
+    //         // return false;
+    //     })
+    // })
     </script>
         <!-- BUTTONS PDF HTML EXCEL  -->
         <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
@@ -141,8 +155,6 @@ $(document).ready(function(){
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
         <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
-
-
         <!-- JQUERY -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>     .
         <!-- DATA TABLE  -->

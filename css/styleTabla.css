@@ -39,5 +39,8 @@ select.form-select:nth-child(1){
 }
 #dataTable_info{
   font-weight: bold;
-
 }
+#editar_icono{
+  color: #0275d8;
+}
+

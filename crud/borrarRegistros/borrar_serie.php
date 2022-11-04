@@ -14,7 +14,7 @@ if(isset($_GET['id'])){
     try {
         $id = $_GET['id'];
         include('../../conexiones/conexionRim.php');
-        $consul = "DELETE FROM orden_serie WHERE `orden_serie`.`id_orden_serie` = $id";
+        $consul = "DELETE FROM serie_equipo WHERE `serie_equipo`.`id_serie_equipo` = $id";
         if($conexion->connect_error){die("Error al conectar a la base de datos" .$conexion->connect_error );}
         
         $resultado = mysqli_query( $conexion, $consul );

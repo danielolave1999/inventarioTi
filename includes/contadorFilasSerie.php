@@ -4,7 +4,7 @@
     try {
         include('../conexiones/conexionRim.php');
         include('../consultas/consultaFiltro.php');
-        $result_count = $conexion->query("SELECT COUNT(*) FROM `orden_serie`");
+        $result_count = $conexion->query("SELECT COUNT(*) FROM `serie_equipo`");
         $filas_count = $result_count->fetch_row();
         $result = mysqli_query($conexion,$consulta);
         $filas = mysqli_num_rows($result);
