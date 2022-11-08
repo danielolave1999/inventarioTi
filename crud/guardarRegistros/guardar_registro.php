@@ -13,7 +13,15 @@
             $servicio = $_POST['servicio'];
             $recepciona = $_POST['recepciona'];
             $entrega = $_POST['entrega'];
-            var_dump( $serie_equipo = $_POST['serie_equipo'],$tipo_equipo = $_POST['tipo_equipo'],$marca = $_POST['marca']);
+            var_dump(   $serie_equipo = $_POST['serie_equipo'],
+                        $tipo_equipo = $_POST['tipo_equipo'],
+                        $marca = $_POST['marca'],
+                        $modelo = $_POST['modelo'],
+                        $recinto = $_POST['recinto'],
+                        $servicio = $_POST['servicio'],
+                        $recepciona = $_POST['recepciona'],
+                        $entrega = $_POST['entrega']);
+                    
             // INSERT A TABLA EQUIPO 
             $consulta = "INSERT INTO m_rim.equipo ( id_serie_equipo, id_tipo_equipo, id_marca, id_modelo, id_recinto, id_servicio, recepciona, entrega) 
                     VALUES ( '$serie_equipo', '$tipo_equipo', '$marca', '$modelo',  '$recinto',  '$servicio',  '$recepciona', '$entrega')";
@@ -47,6 +55,3 @@
                 }
     exit();
 }
-?>
-
-   

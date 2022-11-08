@@ -24,7 +24,7 @@
 <!-- CONTENEDOR  -->
     <div class="container mt-5">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-6">
                 <div style="background-color: #fcfcfc;" class="card card-body">
                     <!-- FORMULARIO PARA EDITAR  -->
                     <?php
@@ -32,15 +32,17 @@
                     ?>
                 </div>
             </div>
-            <!-- <div class="col-md-6">
-                <div style="background-color: #fcfcfc;" class="card card-body">
+            <div class="col-md-6 mt-5">
+                <div style="border: 1px solid  #d1d1d1; padding: 10px;">
                     <!-- FORMULARIO PARA EDITAR  -->
-                    <?php
-                        // include('../formularios/formRegistrarOrden.php');
-                    ?>
-                <!--</div>
-            </div> -->
-        </div>
+                    <h4 class="text-center mt-5"><strong>Asignar una orden de compra a la guía </strong>  </h4>
+                    <br>
+                    <div class="d-grid gap-2">
+                        <a href="./ingresarOrden.php" class="btn btn-outline-primary" type="button">Ir</a>
+                    </div>
+                    <br><br><br>
+                </div>
+            </div>
         <div class="container col-md-12 mt-5  ">
             <?php 
                 // include('../includes/contadorFilasSerie.php');
@@ -64,6 +66,7 @@
                             <th>Serie</th>
                             <th>Orden de Compra</th>
                             <th>Guia despacho</th>
+                            <th>Proveedor</th>
                             <th style="background-color: crimson;">Opciones</th>
                         </tr>
                     </thead>

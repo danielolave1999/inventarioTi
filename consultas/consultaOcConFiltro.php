@@ -1,6 +1,6 @@
-<?php 
-if(isset($_POST['filtrar_busqueda_oc']) ){
-    
+<?php
+if (isset($_POST['filtrar_busqueda_oc'])) {
+
     $serie_equipo = $_POST['serie_equipo'];
     $orden_compra = $_POST['orden_compra'];
 
@@ -18,5 +18,4 @@ if(isset($_POST['filtrar_busqueda_oc']) ){
             ((filter.orden_compra <> '') and (orden_serie.orden_compra = filter.orden_compra)) or 
             ((filter.orden_compra = '') and (orden_serie.orden_compra <> ''))
         );";
-            }
-    
+}

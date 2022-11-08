@@ -129,4 +129,3 @@ if(isset($_POST['filtrar_busqueda']) ){
             //         ((filter.entrega = '') and (equipo.entrega != ''))
             //     );";
             // }
-?>

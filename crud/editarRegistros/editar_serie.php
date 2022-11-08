@@ -1,28 +1,30 @@
 <!doctype html>
 <html>
+
 <head>
   <title>Modificación de registro.</title>
-</head>  
+</head>
+
 <body>
- 
+
   <?php
-    include('../../conexiones/conexionRim.php');
-    // $id = $_REQUEST['id'];
-    
-    var_dump('id:',$_REQUEST['id']);
-    var_dump('orden_compra:',$_REQUEST['orden_compra']);
-    var_dump('guia_despacho:',$_REQUEST['guia_despacho']);
-    var_dump($res['id_orden_serie']);
-    
-    mysqli_query($conexion,"UPDATE orden_serie SET
+  include('../../conexiones/conexionRim.php');
+  // $id = $_REQUEST['id'];
+
+  var_dump('id:', $_REQUEST['id']);
+  var_dump('orden_compra:', $_REQUEST['orden_compra']);
+  var_dump('guia_despacho:', $_REQUEST['guia_despacho']);
+  var_dump($res['id_orden_serie']);
+
+  mysqli_query($conexion, "UPDATE orden_serie SET
                             orden_compra='$_REQUEST[orden_compra]',
                             guia_despacho='$_REQUEST[guia_despacho]'
                             where id_orden_serie= $_REQUEST[id] ") or
-      die(mysqli_error($conexion));
- 
-    if($conexion){
-      header('location: ../../pantallas/ingresarSerie.php');
-      echo '
+    die(mysqli_error($conexion));
+
+  if ($conexion) {
+    header('location: ../../pantallas/ingresarSerie.php');
+    echo '
         <button type="button" class="btn btn-primary"   >
         Launch static backdrop modal
       </button>
@@ -47,12 +49,12 @@
       </div>
       
         ';
-        mysqli_close($conexion);
-    }
-    else{
-        echo 'No se modificó los datos del registro';
-    } 
- 
-  ?>  
+    mysqli_close($conexion);
+  } else {
+    echo 'No se modificó los datos del registro';
+  }
+
+  ?>
 </body>
+
 </html>

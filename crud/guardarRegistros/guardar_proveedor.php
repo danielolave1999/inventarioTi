@@ -16,7 +16,7 @@
                 if($conexion->connect_error){die("Error al conectar a la base de datos" .$conexion->connect_error );}
 
                 $resultado = mysqli_query($conexion, $consulta);
-                try {
+                try { 
                     if ($resultado) {
                         header('location: ../../pantallas/ingresarProveedor.php');
                     exit;
@@ -37,7 +37,3 @@
     exit();
     
 }
-
-?>
-
-   

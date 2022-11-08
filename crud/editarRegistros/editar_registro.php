@@ -1,16 +1,18 @@
 <!doctype html>
 <html>
+
 <head>
   <title>Modificación de registro.</title>
-</head>  
+</head>
+
 <body>
- 
+
   <?php
-    include('../../conexiones/conexionRim.php');
-    // $id = $_REQUEST['id'];
-    // var_dump($equipo->id);
-    
-    mysqli_query($conexion,"UPDATE equipo SET
+  include('../../conexiones/conexionRim.php');
+  // $id = $_REQUEST['id'];
+  // var_dump($equipo->id);
+
+  mysqli_query($conexion, "UPDATE equipo SET
                             id_marca=$_REQUEST[marca],
                             id_modelo=$_REQUEST[modelo],
                             id_tipo_equipo =$_REQUEST[tipo_equipo],
@@ -19,11 +21,11 @@
                             recepciona='$_REQUEST[recepciona]',
                             entrega='$_REQUEST[entrega]'
                             where id=$_REQUEST[id]") or
-      die(mysqli_error($conexion));
- 
-    if($conexion){
-      header('location: ../../pantallas/home.php');
-      echo '
+    die(mysqli_error($conexion));
+
+  if ($conexion) {
+    header('location: ../../pantallas/home.php');
+    echo '
         <button type="button" class="btn btn-primary"   >
         Launch static backdrop modal
       </button>
@@ -48,12 +50,12 @@
       </div>
       
         ';
-        mysqli_close($conexion);
-    }
-    else{
-        echo 'No se modificó los datos del registro';
-    } 
- 
-  ?>  
+    mysqli_close($conexion);
+  } else {
+    echo 'No se modificó los datos del registro';
+  }
+
+  ?>
 </body>
+
 </html>

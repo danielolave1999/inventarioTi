@@ -35,6 +35,3 @@ $consultaById = "
     }else{
         echo "Error";
     }
-
-?>
-
