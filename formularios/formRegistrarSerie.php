@@ -3,14 +3,13 @@
     <h4 class="d-flex justify-content-start mt-2"><strong>Registrar una serie</strong></h4>
     <hr class="border  border-1 opacity-50">
 
-    <!-- CAMPO DE SERIE  -->
-    <!-- <div class="form-group mb-4">
-        <label for="orden_compra" class="form-label"><strong>Orden de Compra</strong></label>
-        <input id="orden_compra" list="ordenes" name="orden_compra" rows="2" placeholder="Ingrese la orden de compra" class="form-control"></input>
+    <div class="form-group mb-4">
+        <label for="proveedor" class="form-label"><strong>Proveedor</strong></label>
+        <!-- <input id="guia_despacho" list="guia_despacho" name="guia_despacho" rows="2" placeholder="Ingrese la guia de despacho" class="form-control"></input> -->
         <?php
-        // include('options/ocOptionForSerie.php'); 
+        include('options/proveedorOption.php');
         ?>
-    </div> -->
+    </div>
     <div class="form-group mb-4">
         <label for="guia_despacho" class="control-label"><strong>Guia de despacho</strong></label>
         <input type="text" class="form-control" id="guia_despacho" name="guia_despacho" placeholder="Ingrese la guia de despacho">

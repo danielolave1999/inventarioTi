@@ -22,10 +22,8 @@ foreach ($equipos as $equipo) { ?>
         <td style="background:#F4F4F4;"> <?php echo $equipo->recepciona ?> </td>
         <td> <?php echo $equipo->entrega ?> </td>
         <td style="background-color: #ffdfd4;">
-            <!-- <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php
-                                                                                                            // echo $row['id_equipo']
-                                                                                                        ; ?>">
-                <span class="material-symbols-outlined"> delete </span></a> -->
+            <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_registro.php?id=<?php echo $equipo->id ; ?>">
+                <span class="material-symbols-outlined"> delete </span></a>
             <!-- <button class="btn_editar"><a class="editbtn" id="btn_editar_1"  data-bs-toggle="modal" data-bs-target="#staticBackdrop" href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">
                 <span id="editar_icono" class="material-symbols-outlined"> edit </span></a></button> -->
             <a class="editbtn text-center" id="btn_editar" href="../pantallas/editar_registro.php?id=<?php echo $equipo->id ?>">

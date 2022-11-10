@@ -13,17 +13,26 @@ session_start();
 if (isset($_GET['id'])) {
     try {
         $id = $_GET['id'];
+        var_dump($id);
         include('../../conexiones/conexionRim.php');
-        $consul = "DELETE FROM serie_equipo WHERE `serie_equipo`.`id_serie_equipo` = $id";
+        $consul = "DELETE FROM orden_compra WHERE `orden_compra`.`id_guia_despacho` = $id";
         if ($conexion->connect_error) {
             die("Error al conectar a la base de datos" . $conexion->connect_error);
         }
 
         $resultado = mysqli_query($conexion, $consul);
+
         try {
             if ($resultado) {
-                header('location: /inventarioti/pantallas/ingresarSerie.php');
-                exit;
+                $consul2 = "DELETE FROM guia_despacho WHERE `guia_despacho`.`id_guia_despacho` = $id";
+                if ($conexion->connect_error) {
+                    die("Error al conectar a la base de datos" . $conexion->connect_error);
+                }
+                $resultado2 = mysqli_query($conexion, $consul2);
+                if ($resultado2) {
+                    header('location: /inventarioti/pantallas/ingresarSerie.php');
+                    exit;
+                }
             } else {
                 echo
                 "<script>
