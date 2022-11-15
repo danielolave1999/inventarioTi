@@ -20,9 +20,6 @@
     <link rel="stylesheet" href="../css/styleTabla.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script> 
     
-    <!-- JQUERY -->
-
-
 </head>
 
 <body>
@@ -58,14 +55,13 @@
             <div class="container col-md-8 mt-5 mb-5 border " style="border: 1px solid black; border-radius:5px; background-color: #fcfcfc;">
                 <h4 class="text-center mt-3 h4"><strong>Filtrar</strong> </h4>
                 <table class="table  table-responsive" id="search">
-
                     <td id="search1"><strong>Serie</strong></td>
                     <td id="search2"><strong>Orden de Compra</strong></td>
                     <td id="search3"><strong>Guia despacho</strong></td>
+                    <td id="search4"><strong>Proveedor</strong></td>
                 </table>
             </div>
             <div class=" col-md-12 mt-5  ">
-
                 <table id="dataTable" class="table  table-responsive mt-5">
                     <thead>
                         <tr>
@@ -73,7 +69,7 @@
                             <th>Serie</th>
                             <th>Orden de Compra</th>
                             <th>Guia despacho</th>
-                            <!-- <th>Proveedor</th> -->
+                            <th>Proveedor</th>
                             <th style="background-color: crimson;">Opciones</th>
                         </tr>
                     </thead>
@@ -96,7 +92,6 @@
 <script>
     $(document).ready(function() {
         $("#serie").keypress(function(event) {
-            console.log("Hola");
             event.preventDefault;
             if (event.which == 13) {
                 if ($("#guia_despacho").val() == '') {
@@ -113,7 +108,6 @@
                     serie: $(this).val() || 0
                 }
                 if ($(this).val() != '') {
-                    console.log("hola\n");
                     $.ajax({
                         type: 'GET',
                         url: "../crud/guardarRegistros/guardar_serie.php?guia_despacho=" + params.guia_despacho + "&serie=" + params.serie + "&proveedor=" + params.proveedor,

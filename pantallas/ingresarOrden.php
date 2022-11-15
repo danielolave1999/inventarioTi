@@ -3,6 +3,7 @@
 <html lang="es">
 
 <head>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title> Sistema de inventario</title>
@@ -47,10 +48,10 @@
                     <td id="search1"><strong>Serie</strong></td>
                     <td id="search2"><strong>Orden de Compra</strong></td>
                     <td id="search3"><strong>Guia despacho</strong></td>
+                    <td id="search4"><strong>Proveedor</strong></td>
                 </table>
             </div>
             <div class=" col-md-12 mt-5  ">
-
                 <table id="dataTable" class="table  table-responsive mt-5">
                     <thead>
                         <tr>
@@ -107,7 +108,6 @@
         })
     })
 </script>
-
 </body>
 <script type="text/javascript" charset="utf8" src="../DataTables/datatables.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous"></script>

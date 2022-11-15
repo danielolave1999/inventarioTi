@@ -1,8 +1,11 @@
 <?php 
     include('../conexiones/conexionRim.php');
 
-    $consulta = "SELECT distinct id_guia_despacho, guia_despacho
-    FROM m_rim.guia_despacho  where guia_despacho != '' ORDER BY guia_despacho ASC;";
+    $consulta = "SELECT DISTINCT id_guia_despacho, 
+                    MAX(guia_despacho) as guia_despacho
+                    FROM guia_despacho
+                where guia_despacho != '' GROUP BY guia_despacho;";
+
     $result = mysqli_query( $conexion, $consulta );
     echo "<select class='form-control' name='guia_despacho' id='guia_despacho'>";
     echo "<option value=''>Seleccione la guía: </option> ";

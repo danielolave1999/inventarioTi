@@ -60,7 +60,7 @@
         </div>
     </div>
     <span style="display: flex; justify-content: center">
-        <button type="submit" class="btn btn-success d-flex align-items-center" name="save_task" value="Guardar registros">
+        <button type="submit" class="btn btn-success d-flex align-items-center" id="save_task" name="save_task" value="Guardar registros">
             Guardar <span class="material-symbols-outlined"> save </span>
         </button>
     </span>

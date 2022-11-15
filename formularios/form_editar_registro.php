@@ -20,15 +20,16 @@ if ($res = mysqli_fetch_array($resultado)) {
                 <label for="serie_equipo" class="control-label container text-center"><strong>Serie de Equipo</strong></label>
                 <!-- <input type="text" list="series" class="form-control" id="serie_equipo" name="serie_equipo" value=" " placeholder="Edite la serie del equipo" disabled> -->
 
-                <select style="background:rgba(10, 139, 255, 0.5); font-size:1.4em; letter-spacing: 5px;" class="container text-center form-control" name="tipo_equipo" id="">
+                <select disabled style="background:rgba(10, 139, 255, 0.5); font-size:1.4em; letter-spacing: 5px;" class="container text-center form-control" name="tipo_equipo" id="">
                     <?php
-                    $resultadoSerie = mysqli_query($conexion, "SELECT id_guia_despacho, serie_equipo FROM m_rim.guia_despacho;") or
+                    $resultadoSerie = mysqli_query($conexion, "SELECT distinct serie_equipo
+                    FROM m_rim.serie_equipo  where serie_equipo != '' ORDER BY serie_equipo ASC;") or
                         die(mysqli_error($conexion));
-                    while ($orden_serie = mysqli_fetch_array($resultadoSerie)) {
-                        if ($orden_serie['id_guia_despacho'] == $res['id_serie_equipo'])
-                            echo "<option value=\"" . $orden_serie['id_guia_despacho'] . "\" selected>" . $orden_serie['serie_equipo'] . "</option>";
+                    while ($serie_equipo = mysqli_fetch_array($resultadoSerie)) {
+                        if ($serie_equipo['serie_equipo'] == $res['serie_equipo'])
+                            echo "<option value=\"" . $serie_equipo['serie_equipo'] . "\" selected>" . $serie_equipo['serie_equipo'] . "</option>";
                         else
-                            echo "<option value=\"" . $orden_serie['id_guia_despacho'] . "\">" . $orden_serie['serie_equipo'] . "</option>";
+                            echo "<option value=\"" . $serie_equipo['serie_equipo'] . "\">" . $serie_equipo['serie_equipo'] . "</option>";
                     }
                     ?>
                 </select>

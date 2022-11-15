@@ -22,7 +22,7 @@
 
     <div class="form-group mb-4">
         <label for="serie" class="control-label"><strong>Orden de compra</strong></label>
-        <input type="text" class="form-control" id="orden_compra" name="orden_compra" placeholder="Ingrese la orden de compra" required autofocus>
+        <input type="text" class="form-control" id="orden_compra" name="orden_compra" placeholder="Ingrese la orden de compra" required >
     </div>
     <!-- BOTON  -->
     <span class="d-grid gap-2 d-md-flex">

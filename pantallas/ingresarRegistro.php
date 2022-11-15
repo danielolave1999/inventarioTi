@@ -95,7 +95,41 @@
             </table>
         </div>
     </body>
+    <script>
+        $(document).ready(function(){
+            $('#save_task').click(function(event){
+                console.log("Click guardar");
+                event.preventDefault;
+
+                params = {
+                    serie: $("#series").val() || 0,
+                    tipo: $("#tipo_equipo").val() || 0,
+                    marca: $("#marcas").val() || 0,
+                    modelo: $("#modelos").val() || 0,
+                    unidad: $("#recintos").val() || 0,
+                    recinto: $("#servicios").val() || 0,
+                    recepciona: $("#recepciona").val() || 0,
+                    entrega: $('#entrega').val() || 0
+                }
+                if (this.value) {
+                    console.log("serie:",params.serie);
+                    $.ajax({
+                    url: "../crud/guardarRegistros/guardar_registro.php?serie_equipo=" + params.serie + "&tipo_equipo=" + params.tipo + "&marca=" + params.marca + "&modelo=" + params.modelo + "&recinto=" + params.unidad + "&servicio=" + params.recinto + "&recepciona=" + params.recepciona + "&entrega=" + params.entrega,
+                    type: "GET",
+                    success: function(response) {
+                            console.log(response)
+                        },
+                        error: function(data) {
+                            console.log(data);
+                        }
+                })
+                }
+            })
+        })
+    </script>
 </html>
+
+
 
     <!-- <script type="text/javascript"> 
          document.getElementById("btn_editar").addEventListener("click", (e)=>{

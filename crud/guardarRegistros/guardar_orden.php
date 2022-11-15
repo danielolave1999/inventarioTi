@@ -17,19 +17,13 @@ if (isset($_POST['oc_serie_btn'])) {
         // CONEXION A BASE DE DATOS 
         include('../../conexiones/conexionRim.php');
 
-        // $qry = "select * from orden_compra where id_guia_despacho = " . $guia_despacho . " and id_proveedor = " . $proveedor;
+        try {
 
+            $consulta0 = "SELECT id_proveedor, orden_compra FROM orden_compra where orden_compra = " . $orden_compra . " and id_proveedor = " . $proveedor;
+        } catch (\Throwable $th) {
+            echo 'Error controlado'; //No lo controla
 
-        // if ($conexion->connect_error) {
-        //     die("Error al conectar a la base de datos" . $conexion->connect_error);
-        // }
-        // $resultado = mysqli_query($conexion, $qry);
-
-        // if ($resultado) {
-
-        //     if (mysqli_num_rows($resultado) < 1) {
-
-        $consulta0 = "SELECT id_proveedor, orden_compra FROM orden_compra where orden_compra = " . $orden_compra . "and id_proveedor = " . $proveedor;
+        }
 
         $resultado0 = mysqli_query($conexion, $consulta0);
 
@@ -41,8 +35,8 @@ if (isset($_POST['oc_serie_btn'])) {
                 if ($conexion->connect_error) {
                     die("Error al conectar a la base de datos" . $conexion->connect_error);
                 }
-                $resultado1 = mysqli_query($conexion, $consulta1);
 
+                $resultado1 = mysqli_query($conexion, $consulta1);
 
                 if ($resultado1) {
 
@@ -64,8 +58,7 @@ if (isset($_POST['oc_serie_btn'])) {
                     echo '<script>alert("eeee");</script>';
                 }
                 header('location: ../../pantallas/ingresarOrden.php');
-              
-            }else{
+            } else {
                 echo '<script>alert("Ya se ha agregado esta orden de compra");</script>';
             }
         }
@@ -75,5 +68,4 @@ if (isset($_POST['oc_serie_btn'])) {
     }
     header('location: ../../pantallas/ingresarOrden.php');
     exit();
-    // }
 }

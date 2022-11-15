@@ -52,13 +52,13 @@ $(document).ready(function () {
                     }
                 }
             ],
-        
+                    
         orderCellsTop: true,
         fixedHeader: true,
         initComplete: function () {
-            this.api().columns([1,2,3]).every(function(i){
+            this.api().columns([1,2,3,4]).every(function(i){
                 var column = this,
-                select = $('<select class="form-select  form-select-sm" style="width:200px; "><option value=""></option></select>')
+                select = $('<select class="form-select  form-select-sm" style="width:200px; "><option value="">Seleccione:</option></select>')
                 .appendTo( $('#search'+i))
                 .on( 'change', function(){
                   var val = $.fn.dataTable.util.escapeRegex($(this).val());

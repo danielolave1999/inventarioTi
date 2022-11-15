@@ -1,16 +1,16 @@
 <?php
 
-$consulta = "SELECT 	 
-guia_despacho.id_guia_despacho,
-guia_despacho.guia_despacho,
-serie_equipo.serie_equipo,
-orden_compra.orden_compra
-FROM gd_serie
-inner JOIN guia_despacho ON gd_serie.id_guia_despacho = guia_despacho.id_guia_despacho
-inner JOIN serie_equipo ON gd_serie.serie_equipo = serie_equipo.serie_equipo 
-left JOIN orden_compra ON guia_despacho.id_proveedor = orden_compra.id_proveedor
-
-
+$consulta = "SELECT 
+gd.id_guia_despacho,
+prov.nombre_proveedor,
+gd.guia_despacho,
+oc.orden_compra,
+gd_serie.serie_equipo 
+from gd_serie
+left join guia_despacho gd on gd.id_guia_despacho = gd_serie.id_guia_despacho
+left join oc_gd on oc_gd.id_guia_despacho = gd.id_guia_despacho
+left join orden_compra oc on oc.id_orden_compra = oc_gd.id_orden_compra
+left join proveedores prov on prov.id_proveedor = gd.id_proveedor
 
 	   				 ";
 
