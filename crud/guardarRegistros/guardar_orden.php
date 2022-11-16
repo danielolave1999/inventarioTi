@@ -9,7 +9,7 @@ if (isset($_POST['oc_serie_btn'])) {
         $orden_compra = $_POST['orden_compra'];
         $data = file_get_contents("php://input");
 
-        if (!$guia_despacho and !$orden_compra) {
+        if (!$guia_despacho and !$orden_compra and !$proveedor) {
             echo "debe indicar parámetros necesarios";
             return false;
         }
@@ -17,20 +17,20 @@ if (isset($_POST['oc_serie_btn'])) {
         // CONEXION A BASE DE DATOS 
         include('../../conexiones/conexionRim.php');
 
-        try {
-
-            $consulta0 = "SELECT id_proveedor, orden_compra FROM orden_compra where orden_compra = " . $orden_compra . " and id_proveedor = " . $proveedor;
-        } catch (\Throwable $th) {
-            echo 'Error controlado'; //No lo controla
-
-        }
+        $consulta0 = "  SELECT
+                        id_proveedor, 
+                        orden_compra 
+                        FROM oc_gd 
+                        
+                        left join orden_compra oc on oc.id_orden_compra = oc_gd.id_orden_compra
+                        where orden_compra = '$orden_compra' and id_proveedor = " .$proveedor.";";
 
         $resultado0 = mysqli_query($conexion, $consulta0);
 
         if ($resultado0) {
             if (mysqli_num_rows($resultado0) < 1) {
                 $consulta1 = "INSERT INTO orden_compra (orden_compra, id_proveedor) 
-                VALUES ('$orden_compra', '$proveedor');";
+                VALUES (trim('$orden_compra'), $proveedor);";
 
                 if ($conexion->connect_error) {
                     die("Error al conectar a la base de datos" . $conexion->connect_error);
@@ -40,13 +40,13 @@ if (isset($_POST['oc_serie_btn'])) {
 
                 if ($resultado1) {
 
-                    $consulta2 = "SELECT id_orden_compra FROM orden_compra WHERE orden_compra = '" . $orden_compra . "';";
+                    $consulta2 = "SELECT id_orden_compra FROM orden_compra WHERE orden_compra = '".$orden_compra."';";
                     $resultado2 =  mysqli_query($conexion, $consulta2);
 
                     $id_orden = mysqli_fetch_row($resultado2);
 
                     $consulta3 = "INSERT INTO oc_gd (id_orden_compra, id_guia_despacho) 
-                    VALUES ('$id_orden[0]', '$guia_despacho');";
+                    VALUES ('$id_orden[0]', trim('$guia_despacho'));";
 
                     if ($conexion->connect_error) {
                         die("Error al conectar a la base de datos" . $conexion->connect_error);

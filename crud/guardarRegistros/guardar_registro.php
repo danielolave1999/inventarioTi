@@ -12,15 +12,15 @@ try {
     $recepciona = $_POST['recepciona'];
     $entrega = $_POST['entrega'];
 
-    $consulta0 = "SELECT serie_equipo from equipo as e where not exists
-                (select * from equipo as e where e.serie_equipo = "."'$serie_equipo'"." );" ;
+    $consulta0 = "SELECT serie_equipo from equipo as e where exists
+                (select * from equipo as e where e.serie_equipo = '$serie_equipo');" ;
     if ($conexion->connect_error) {
         die("Error al conectar a la base de datos" . $conexion->connect_error);
     }
 
     $resultado0 = mysqli_query($conexion, $consulta0);
 
-    if ($fila = mysqli_fetch_row($resultado0) > 0) {
+    if ($fila = mysqli_fetch_row($resultado0) < 1) {
 
         $consulta1 = "INSERT INTO m_rim.equipo ( serie_equipo, id_tipo_equipo, id_marca, id_modelo, id_recinto, id_servicio, recepciona, entrega) 
                         VALUES ( '$serie_equipo' , $tipo_equipo, $marca, $modelo,  $recinto,  $servicio,  '$recepciona', '$entrega')";

@@ -2,6 +2,12 @@
 
 // if (isset($_POST['oc_serie_btn'])){
 
+/*si existe la GUIA_DESPACHO y el PROVEEDOR y la SERIE{
+	No guardar
+}pero si existe la GUIA DESPACHO otro PROVEEDOR y la misma SERIE {
+	Si guardar
+}*/
+
 try {
     // VARIABLES DEL FORMULARIO 
     $proveedor = $_GET['proveedor'];
@@ -16,18 +22,11 @@ try {
 
     include('../../conexiones/conexionRim.php');
 
-    $consulta0 = "SELECT 
-                    gd.guia_despacho,
-                    gs.serie_equipo,
-                    prov.id_proveedor
-                    
-                    from gd_serie gs 
-                    
-                    inner join guia_despacho gd on gd.id_guia_despacho = gs.id_guia_despacho
-                    
-                    inner join proveedores prov on prov.id_proveedor = gd.id_proveedor
-                    
-                    where gs.serie_equipo = '$serie_equipo' and prov.id_proveedor = $proveedor and gd.guia_despacho = '$guia_despacho' );";
+    $consulta0 = "  SELECT
+                    *
+                    from guia_despacho gd
+                    inner join gd_serie gs on gs.id_guia_despacho = gd.id_guia_despacho
+                    where gs.serie_equipo = '$serie_equipo' and gd.guia_despacho = '$guia_despacho' and  gd.id_proveedor = $proveedor;";
 
     if ($conexion->connect_error) {
         die("Error al conectar a la base de datos" . $conexion->connect_error);
@@ -35,30 +34,38 @@ try {
 
     $resultado0 = mysqli_query($conexion, $consulta0);
 
-    print_r($resultado0);
 
-    if ($fila = mysqli_fetch_row($resultado0) < 1) {
-        echo 'FILA: ' . $fila . '';
-        $consulta1 = "INSERT INTO guia_despacho ( guia_despacho, id_proveedor ) 
-            VALUES ('$guia_despacho', '$proveedor');";
-        echo $consulta1;
-        if ($conexion->connect_error) {
-            die("Error al conectar a la base de datos" . $conexion->connect_error);
+    if (mysqli_fetch_row($resultado0) < 1) {
+
+        $consulta5 = "SELECT * FROM m_rim.guia_despacho
+                        where guia_despacho = '$guia_despacho' and id_proveedor = " . $proveedor;
+
+        $resultado5 = mysqli_query($conexion, $consulta5);
+
+        if (mysqli_fetch_row($resultado5) < 1) {
+
+            $consulta1 = "INSERT INTO guia_despacho ( guia_despacho, id_proveedor ) 
+                VALUES (trim('$guia_despacho'), $proveedor);";
+
+            if ($conexion->connect_error) {
+                die("Error al conectar a la base de datos" . $conexion->connect_error);
+            }
+            $resultado1 = mysqli_query($conexion, $consulta1);
         }
 
-        $resultado1 = mysqli_query($conexion, $consulta1);
+        $consulta2 = "SELECT id_guia_despacho FROM guia_despacho WHERE guia_despacho = '$guia_despacho' and id_proveedor = $proveedor ;";
+        $resultado2 =  mysqli_query($conexion, $consulta2);
 
-        if ($resultado1) {
+        if ($id_guia = mysqli_fetch_row($resultado2)) {
 
-            $consulta2 = "SELECT id_guia_despacho FROM guia_despacho WHERE guia_despacho = '" . $guia_despacho . "' and id_proveedor = '" . $proveedor . "'  ;";
-            $resultado2 =  mysqli_query($conexion, $consulta2);
-            if ($id_guia = mysqli_fetch_row($resultado2)) {
+            $consulta3 = "SELECT * FROM gd_serie where serie_equipo = '$serie_equipo' and id_guia_despacho = $id_guia[0];";
+            $resultado3 =  mysqli_query($conexion, $consulta3);
+            if (mysqli_fetch_row($resultado3) < 1) {
 
                 $consulta4 = "INSERT INTO gd_serie ( serie_equipo, id_guia_despacho ) 
-                            VALUES ( '$serie_equipo ', $id_guia[0] );";
-                echo $consulta4;
+                                VALUES ( trim('$serie_equipo'), $id_guia[0] );";
+
                 $resultado4 =  mysqli_query($conexion, $consulta4);
-                echo $resultado4;
                 if ($resultado4) {
                     header('location: ../../pantallas/ingresarSerie.php');
                     exit;

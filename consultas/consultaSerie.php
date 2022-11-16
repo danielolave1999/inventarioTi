@@ -2,8 +2,10 @@
 
 $consulta = "SELECT 
 gd.id_guia_despacho,
+prov.id_proveedor,
 prov.nombre_proveedor,
 gd.guia_despacho,
+oc.id_orden_compra,
 oc.orden_compra,
 gd_serie.serie_equipo 
 from gd_serie

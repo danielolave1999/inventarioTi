@@ -129,6 +129,7 @@
         })
     })
 </script>
+
 <!-- BUTTONS PDF HTML EXCEL  -->
 <script src="../DataTables/Buttons-2.2.3/js/dataTables.buttons.min.js"></script>
 <script src="../DataTables/JSZip-2.5.0/jszip.min.js"></script>

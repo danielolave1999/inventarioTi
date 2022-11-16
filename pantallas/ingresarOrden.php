@@ -105,8 +105,30 @@
             } else {
                 alert("Debe indicar valor");
             }
+        });
+        $("#btn_serie").on("click", function(e) {
+            console.log('CLICKEADO');
+            e.preventDefault;
+               
+                if ($("#guia_despacho").val() == '') {
+                    alert("Debe indicar guía de despacho")
+                    return false;
+                }
+                if($('#orden_compra').val() == ''){
+                    alert('Debe indicar la orden de compra');
+                    return false;
+                }
+                if($('#proveedor').val() == ''){
+                    alert('Debe indicar el proveedor');
+                    return false;
+                }
         })
     })
+</script>
+<script>
+
+
+
 </script>
 </body>
 <script type="text/javascript" charset="utf8" src="../DataTables/datatables.js"></script>
