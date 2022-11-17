@@ -8,61 +8,67 @@ if (isset($_GET['id']) && $_GET['serie']) {
         $serie_equipo = $_GET['serie'];
         $id_orden_compra = $_GET['oc'];
         $proveedor = $_GET['prov'];
+        echo 'id_guia_despacho: ' . $id;
+        echo '</br>';
+        echo 'serie_equipo : ' . $serie_equipo;
+        echo '</br>';
+        echo 'id_orden_compra : ' . $id_orden_compra;
+        echo '</br>';
+        echo 'proveedor: ' . $proveedor;
+        echo '</br>';
 
         include('../../conexiones/conexionRim.php');
 
-        $consul = "DELETE FROM gd_serie WHERE serie_equipo = '$serie_equipo' and `id_guia_despacho` = $id;";
+        if ($id_orden_compra != '') {
+
+            $consulta4 = "SELECT id_orden_compra from orden_compra where orden_compra = $id_orden_compra";
+            $resultado4 = mysqli_query($conexion, $consulta4);
+
+            if ($id_oc = mysqli_fetch_row($resultado4)) {
+
+                if ($resultado4) {
+
+                    $consulta5 = "DELETE FROM oc_gd WHERE id_orden_compra = $id_oc[0] and = id_guia_despacho = " . $id;
+                    $resultado5 = mysqli_query($conexion, $consulta5);
+
+                    if ($resultado5) {
+
+                        $consulta6 = "DELETE FROM orden_compra WHERE `orden_compra`.`id_orden_compra` = $id_oc and = id_proveedor = " . $proveedor;
+
+                        if ($conexion->connect_error) {
+                            die("Error al conectar a la base de datos" . $conexion->connect_error);
+                        }
+                        $resultado6 = mysqli_query($conexion, $consulta6);
+                        header('location: /inventarioti/pantallas/ingresarSerie.php');
+                        exit;
+                    }
+                }
+            } else {
+                echo 'No existe OC';
+            }
+        }
+
+        $consulta2 = "DELETE FROM gd_serie WHERE serie_equipo = '$serie_equipo' and id_guia_despacho = $id;";
         if ($conexion->connect_error) {
             die("Error al conectar a la base de datos" . $conexion->connect_error);
         }
-        $resultado = mysqli_query($conexion, $consul);
+        $resultado2 = mysqli_query($conexion, $consulta2);
 
-        if ($resultado) {
-            $consul2 = "DELETE FROM guia_despacho WHERE `guia_despacho`.`id_guia_despacho` = $id";
+        if ($resultado2) {
+            $consulta3 = "DELETE FROM guia_despacho WHERE id_guia_despacho = $id
+                                    and id_guia_despacho not in (select id_guia_despacho from oc_gd where  oc_gd.id_guia_despacho = guia_despacho.id_guia_despacho)
+                                    and id_guia_despacho not in (select id_guia_despacho from gd_serie where  gd_serie.id_guia_despacho = guia_despacho.id_guia_despacho)";
             if ($conexion->connect_error) {
                 die("Error al conectar a la base de datos" . $conexion->connect_error);
             }
-            $resultado2 = mysqli_query($conexion, $consul2);
+            $resultado3 = mysqli_query($conexion, $consulta3);
         }
-        $consul4 = "SELECT id_orden_compra from orden_compra where orden_compra = $id_orden_compra";
-
-        $resultado4 = mysqli_query($conexion, $consul4);
-
-        if ($id_oc = mysqli_fetch_row($resultado4)) {
-
-            // echo 'ECHO ID: ' . $id_oc[0];
-            if ($resultado4) {
-
-                $consul5 = "DELETE FROM oc_gd WHERE id_orden_compra = $id_oc[0] and = id_guia_despacho = " . $id;
-                $resultado5 = mysqli_query($conexion, $consul3);
-                var_dump($resultado3);
-                echo '</br>';
-                if ($resultado3) {
-
-                    $consul3 = "DELETE FROM orden_compra WHERE `orden_compra`.`id_orden_compra` = $id_oc and = id_proveedor = " . $proveedor;
-
-                    if ($conexion->connect_error) {
-                        die("Error al conectar a la base de datos" . $conexion->connect_error);
-                    }
-                    $resultado3 = mysqli_query($conexion, $consul3);
-                    header('location: /inventarioti/pantallas/ingresarSerie.php');
-                    exit;
-        echo $consul3;
-                    
-                }
-                var_dump($resultado5);
-            }
-        }
-        echo $consul;
-        echo $consul2;
-        echo $consul4;
-
     } catch (\Throwable $th) {
-        echo $consul . "<br>" . $th->getMessage();
+        echo 'error' . "<br>" . $th->getMessage();
         $conexion = null;
     }
-    
-    // header('location: /inventarioti/pantallas/ingresarSerie.php');
+
+    header('location: /inventarioti/pantallas/ingresarSerie.php');
     exit();
 }
 ?>

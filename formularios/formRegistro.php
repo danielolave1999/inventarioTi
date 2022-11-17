@@ -14,6 +14,13 @@
                 include('../formularios/options/serieOption.php');
                 ?>
             </div>
+            <div class=" mb-4" style="">
+                <label for="serie_equipo" class="form-label"><strong>Guia option</strong></label><br>
+                <!-- <input id="serie_equipo" list="series" name="serie_equipo" placeholder="Ingrese la serie" value="" class="form-control"  required></input> -->
+                <?php
+                include('../formularios/options/guiaOptionDisabled.php');
+                ?>
+            </div>
             <div class=" mb-4">
                 <label for="tipo_equipo" list="tipo_equipo" class="form-label"><strong>Tipo de equipo</strong></label>
                 <?php
@@ -58,6 +65,7 @@
                 <input id="entrega" type="text" name="entrega" class="form-control" value="" placeholder="Responsable de la entrega" required>
             </div>
         </div>
+
     </div>
     <span style="display: flex; justify-content: center">
         <button type="submit" class="btn btn-success d-flex align-items-center" id="save_task" name="save_task" value="Guardar registros">

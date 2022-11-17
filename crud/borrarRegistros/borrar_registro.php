@@ -14,10 +14,13 @@ if (isset($_GET['id'])) {
     try {
         $id = $_GET['id'];
         include('../../conexiones/conexionRim.php');
-        $consul = "DELETE FROM equipo WHERE `equipo`.`id_equipo` = $id";
+        $consul = "DELETE FROM equipo WHERE `equipo`.`id` = $id";
         if ($conexion->connect_error) {
             die("Error al conectar a la base de datos" . $conexion->connect_error);
         }
+        echo 'id_equipo: '. $id;
+        echo '</br>';
+        echo 'consulta: '. $consul;
 
         $resultado = mysqli_query($conexion, $consul);
         try {
@@ -25,20 +28,10 @@ if (isset($_GET['id'])) {
                 header('location: ../../pantallas/home.php');
                 exit;
             } else {
-                echo
-                "<script>
-                    alert('Ha ocurrido un error. 
-                    Verifique que el equipo no tenga registros asignados.');
-                    window.location= '../../pantallas/home.php'
-                 </script>";
+                echo "";
             }
         } catch (\Throwable $th) {
-            echo
-            "<script>
-                alert('Ha ocurrido un error. 
-                Verifique que el equipo no tenga registros asignados.');
-                window.location= '../../pantallas/home.php'
-             </script>";
+            echo"";
         }
         // header('location: /inventarioti/pantallas/ingresarequipo.php');
     } catch (\Throwable $th) {
@@ -46,7 +39,7 @@ if (isset($_GET['id'])) {
         $conexion = null;
     }
     $_SESSION['message'] = 'Elemento eliminado con exito';
-    header('location: ../../pantallas/home.php');
+    // header('location: ../../pantallas/home.php');
     exit();
 }
 ?>

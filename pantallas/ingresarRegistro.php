@@ -125,6 +125,19 @@
                 })
                 }
             })
+
+            // $(document).ready(function(){
+			// 	$("#series").change(function () {
+			// 		$("#series option:selected").each(function () {
+			// 			let serie_equipo = $(this).val();
+            //             console.log(serie_equipo);
+			// 			$.get("../formularios/options/guiaOptionDisabled.php", { serie_equipo: serie_equipo }, 
+            //             function(data){
+			// 				$("#guias").html(data);
+			// 			});            
+			// 		});
+			// 	})
+			// });
         })
     </script>
 </html>

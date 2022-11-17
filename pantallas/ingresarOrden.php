@@ -18,6 +18,9 @@
     <script src="https://kit.fontawesome.com/d59f14aa6e.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../css/styleNavHome.css">
     <link rel="stylesheet" href="../css/styleTabla.css">
+    <!-- JQUERY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
 
 </head>
 
@@ -84,8 +87,7 @@
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
 <script src="../DataTables/Buttons-2.2.3/js/buttons.html5.min.js"></script>
-<!-- JQUERY -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script> .
+
 <!-- DATA TABLE  -->
 <script src="../DataTables/datatables.min.js"></script>
 <script src="../DataTables/DataTables-1.12.1/js/dataTables.bootstrap5.min.js"></script>
@@ -109,20 +111,53 @@
         $("#btn_serie").on("click", function(e) {
             console.log('CLICKEADO');
             e.preventDefault;
-               
-                if ($("#guia_despacho").val() == '') {
-                    alert("Debe indicar guía de despacho")
-                    return false;
-                }
-                if($('#orden_compra').val() == ''){
-                    alert('Debe indicar la orden de compra');
-                    return false;
-                }
-                if($('#proveedor').val() == ''){
-                    alert('Debe indicar el proveedor');
-                    return false;
-                }
+
+            if ($("#guia_despacho").val() == '') {
+                alert("Debe indicar guía de despacho")
+                return false;
+            }
+            if ($('#orden_compra').val() == '') {
+                alert('Debe indicar la orden de compra');
+                return false;
+            }
+            if ($('#proveedor').val() == '') {
+                alert('Debe indicar el proveedor');
+                return false;
+            }
         })
+        $(document).ready(function(){
+				$("#guia_despacho").change(function () {
+					$("#guia_despacho option:selected").each(function () {
+						id_guia_despacho = $(this).val();
+						$.post("../formularios/options/proveedorOcOption.php", { id_guia_despacho: id_guia_despacho }, function(data){
+							$("#proveedor").html(data);
+						});  
+					});
+				})
+			});
+        // $(document).ready(function() {
+        //     $("#guia_despacho").change(function() {
+        //         $("#guia_despacho option:selected").each(function() {
+        //             console.log(guia_despacho);
+        //             params = {
+        //                 guia_despacho: $("#guia_despacho").val(),
+        //             }
+        //             console.log(params);
+        //             if (this.value) {
+        //                 $.ajax({
+        //                     url: "../formularios/options/proveedorOption.php?id_guia_despacho=" + params.guia_despacho,
+        //                     type: "GET",
+        //                     success: function(response) {
+        //                         console.log(response)
+        //                     },
+        //                     error: function(data) {
+        //                         console.log(data);
+        //                     }
+        //                 })
+        //             }
+        //         });
+        //     })
+        // });
     })
 </script>
 <script>

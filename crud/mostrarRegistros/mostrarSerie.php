@@ -19,7 +19,7 @@ foreach ($series as $serie) { ?>
             ?>
         </td>
         <td style="background-color: #ffdfd4;">
-            <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_serie.php?id=<?php echo $serie->id_guia_despacho?>&serie=<?php echo $serie->serie_equipo ?>&prov=<?php echo $serie->id_proveedor?>&oc=<?php echo $serie->id_orden_compra ?>">
+            <a id='delete' onclick="borrar()" href="../crud/borrarRegistros/borrar_serie.php?id=<?php echo $serie->id_guia_despacho?>&serie=<?php echo $serie->serie_equipo ?>&prov=<?php echo $serie->id_proveedor?>&oc=<?php echo $serie->id_orden_compra?>">
                 <span class="material-symbols-outlined"> delete </span></a>
         </td>
     </tr>
