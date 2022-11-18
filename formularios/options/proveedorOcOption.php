@@ -7,7 +7,6 @@
                 nombre_proveedor 
                 FROM proveedores prov
                 inner join guia_despacho gd on gd.id_proveedor = prov.id_proveedor
-                inner join gd_serie gs on gd.id_guia_despacho = gs.id_guia_despacho
                 where gd.id_guia_despacho = $id_guia_despacho";
     $result = mysqli_query( $conexion, $consulta );
     echo "<select class='form-control' name='proveedor' id='proveedor'>";

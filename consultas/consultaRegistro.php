@@ -1,35 +1,27 @@
-<?php 
-    $consulta = "SELECT 
+<?php
 
-    equipo.id,
-    gd_serie.serie_equipo,
-    orden_compra.orden_compra,
+$consulta = "SELECT
+    e.id,
+    e.serie_equipo,
+    oc.orden_compra,
     gd.guia_despacho,
-    tipo.nombre_tipo,
-    rec.ubicacion,
-    serv.nombre_servicio,
-    marcas.nombre_marca,
-    modelos.nombre_modelo,
-    equipo.fecha_registro,
-    equipo.recepciona,
-    equipo.entrega
-    
-    from gd_serie
-    
-    left join guia_despacho gd on gd.id_guia_despacho = gd_serie.id_guia_despacho
-    left join oc_gd on oc_gd.id_guia_despacho = gd.id_guia_despacho
-    left join orden_compra on oc_gd.id_orden_compra = orden_compra.id_orden_compra
-    left join equipo on equipo.serie_equipo = gd_serie.serie_equipo
-    inner join tipo_equipo tipo on tipo.id_tipo_equipo = equipo.id_tipo_equipo
-    inner join recinto rec on rec.id_recinto = equipo.id_recinto
-    inner join servicios serv on serv.id_servicio = equipo.id_servicio
-    inner join marcas on marcas.id_marca = equipo.id_marca
-    inner join modelos on modelos.id_modelo = equipo.id_modelo
-    
-    
-    
-    ";
-
-
-?>
-
+    pr.nombre_proveedor,
+    tp.nombre_tipo,
+    re.ubicacion,
+    sv.nombre_servicio,
+    ma.nombre_marca,
+    mo.nombre_modelo,
+    e.fecha_registro,
+    e.recepciona,
+    e.entrega
+    from
+    equipo e
+    inner join guia_despacho gd on gd.id_guia_despacho = e.id_guia_despacho
+    inner join oc_gd og on og.id_guia_despacho = gd.id_guia_despacho
+    inner join orden_compra oc on oc.id_orden_compra = og.id_orden_compra
+    inner join tipo_equipo tp on tp.id_tipo_equipo = e.id_tipo_equipo
+    inner join recinto re on re.id_recinto = e.id_recinto
+    inner join servicios sv on sv.id_servicio = e.id_servicio
+    inner join marcas ma on ma.id_marca = e.id_marca
+    inner join modelos mo on mo.id_modelo = e.id_modelo
+    inner join proveedores pr on pr.id_proveedor = gd.id_proveedor;";

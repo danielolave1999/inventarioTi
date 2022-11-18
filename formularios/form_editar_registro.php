@@ -23,7 +23,7 @@ if ($res = mysqli_fetch_array($resultado)) {
                 <select disabled style="background:rgba(10, 139, 255, 0.5); font-size:1.4em; letter-spacing: 5px;" class="container text-center form-control" name="tipo_equipo" id="">
                     <?php
                     $resultadoSerie = mysqli_query($conexion, "SELECT distinct serie_equipo
-                    FROM m_rim.serie_equipo  where serie_equipo != '' ORDER BY serie_equipo ASC;") or
+                    FROM m_rim.gd_serie where serie_equipo != '' ORDER BY serie_equipo ASC;") or
                         die(mysqli_error($conexion));
                     while ($serie_equipo = mysqli_fetch_array($resultadoSerie)) {
                         if ($serie_equipo['serie_equipo'] == $res['serie_equipo'])
